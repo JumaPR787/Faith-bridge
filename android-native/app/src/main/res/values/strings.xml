@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Faith Bridge</string>
+
+    <!-- Navigation -->
+    <string name="nav_back">Back</string>
+    <string name="settings_title">Settings</string>
+
+    <!-- Sections -->
+    <string name="section_languages">Languages</string>
+    <string name="section_engines">Speech and translation services</string>
+    <string name="section_translation">Translation</string>
+    <string name="section_audio">Microphone</string>
+    <string name="section_display">Display</string>
+    <string name="section_speech_output">Read aloud</string>
+    <string name="section_interface">App language</string>
+
+    <!-- Languages -->
+    <string name="source_language">Spoken language</string>
+    <string name="target_language">Translate to</string>
+    <string name="auto_detect">Detect automatically</string>
+    <string name="no_translation">No translation (transcription only)</string>
+    <string name="custom_languages">Added languages</string>
+    <string name="add_language">Add language</string>
+    <string name="add_language_hint">Any language the translation model knows. Speech recognition and offline translation depend on each provider.</string>
+    <string name="language_code">Code (BCP-47, e.g. de, ja, sw)</string>
+    <string name="language_name">Name</string>
+    <string name="remove_language">Remove %1$s</string>
+    <string name="error_language_code">Use a valid code such as “de” or “pt-BR”.</string>
+    <string name="error_language_exists">That language is already in the list.</string>
+    <string name="error_language_name">Write the language name.</string>
+
+    <!-- Engines -->
+    <string name="stt_provider">Speech to text</string>
+    <string name="translation_provider">Translation</string>
+    <string name="connection_mode">Connection</string>
+    <string name="connection_proxy">Through Faith Bridge server (recommended)</string>
+    <string name="connection_direct">Direct to the provider (developer test)</string>
+    <string name="backend_url">Server address</string>
+    <string name="error_backend_url">Use an address that starts with https:// (http:// only for a local server).</string>
+    <string name="missing_key_warning">This build has no API key for %1$s. Use the server connection or add the key to local.properties.</string>
+    <string name="offline_fallback">Switch to offline mode if the internet drops</string>
+    <string name="provider_deepgram" translatable="false">Deepgram Nova-3</string>
+    <string name="provider_openai_realtime" translatable="false">OpenAI Realtime</string>
+    <string name="provider_google_v2" translatable="false">Google Cloud Speech-to-Text v2</string>
+    <string name="provider_vosk">Vosk (offline, on device)</string>
+    <string name="provider_claude" translatable="false">Claude Haiku</string>
+    <string name="provider_gemini" translatable="false">Gemini Flash</string>
+    <string name="provider_openai_mini" translatable="false">GPT-4o mini</string>
+    <string name="provider_mlkit">ML Kit (offline, on device)</string>
+
+    <!-- Translation -->
+    <string name="translate_interim">Translate while the person is still speaking</string>
+    <string name="context_sentences">Previous sentences sent as context: %1$d</string>
+
+    <!-- Audio -->
+    <string name="distance_mode">Distance mode</string>
+    <string name="distance_mode_desc">For a phone far from the speaker: more gain, noise suppression and voice detection.</string>
+    <string name="gain">Digital gain: +%1$d dB</string>
+    <string name="agc">Automatic gain control</string>
+    <string name="ai_noise_suppression">AI noise suppression (RNNoise)</string>
+    <string name="system_noise_suppression">System noise suppression</string>
+    <string name="vad">Ignore silence and background noise (voice detection)</string>
+    <string name="vad_sensitivity">Voice detection sensitivity: %1$d%%</string>
+    <string name="unprocessed_source">Use the raw microphone when the device supports it</string>
+
+    <!-- Display -->
+    <string name="theme">Theme</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="transcript_font_size">Original text size: %1$d</string>
+    <string name="translation_font_size">Translation text size: %1$d</string>
+    <string name="keep_screen_on">Keep the screen on during a session</string>
+    <string name="show_latency">Show latency in milliseconds</string>
+    <string name="text_preview">The Word became flesh and dwelt among us.</string>
+
+    <!-- Speech output -->
+    <string name="tts_enabled">Read the translation aloud</string>
+    <string name="tts_headphones_only">Only through headphones</string>
+    <string name="tts_rate">Speed: %1$s×</string>
+
+    <!-- Interface language -->
+    <string name="ui_language">App language</string>
+    <string name="ui_language_system">Same as the phone</string>
+    <string name="ui_language_es" translatable="false">Español</string>
+    <string name="ui_language_en" translatable="false">English</string>
+
+    <!-- Common -->
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+</resources>

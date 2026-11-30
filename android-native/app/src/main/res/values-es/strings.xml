@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navegación -->
+    <string name="nav_back">Atrás</string>
+    <string name="settings_title">Ajustes</string>
+
+    <!-- Secciones -->
+    <string name="section_languages">Idiomas</string>
+    <string name="section_engines">Servicios de voz y traducción</string>
+    <string name="section_translation">Traducción</string>
+    <string name="section_audio">Micrófono</string>
+    <string name="section_display">Pantalla</string>
+    <string name="section_speech_output">Lectura en voz alta</string>
+    <string name="section_interface">Idioma de la app</string>
+
+    <!-- Idiomas -->
+    <string name="source_language">Idioma que se habla</string>
+    <string name="target_language">Traducir a</string>
+    <string name="auto_detect">Detectar automáticamente</string>
+    <string name="no_translation">Sin traducción (solo transcripción)</string>
+    <string name="custom_languages">Idiomas añadidos</string>
+    <string name="add_language">Añadir idioma</string>
+    <string name="add_language_hint">Cualquier idioma que conozca el modelo de traducción. El reconocimiento de voz y la traducción sin internet dependen de cada proveedor.</string>
+    <string name="language_code">Código (BCP-47, p. ej. de, ja, sw)</string>
+    <string name="language_name">Nombre</string>
+    <string name="remove_language">Quitar %1$s</string>
+    <string name="error_language_code">Usa un código válido como «de» o «pt-BR».</string>
+    <string name="error_language_exists">Ese idioma ya está en la lista.</string>
+    <string name="error_language_name">Escribe el nombre del idioma.</string>
+
+    <!-- Servicios -->
+    <string name="stt_provider">Voz a texto</string>
+    <string name="translation_provider">Traducción</string>
+    <string name="connection_mode">Conexión</string>
+    <string name="connection_proxy">A través del servidor Faith Bridge (recomendado)</string>
+    <string name="connection_direct">Directa al proveedor (prueba de desarrollo)</string>
+    <string name="backend_url">Dirección del servidor</string>
+    <string name="error_backend_url">Usa una dirección que empiece con https:// (http:// solo para un servidor local).</string>
+    <string name="missing_key_warning">Esta compilación no tiene clave API de %1$s. Usa la conexión por servidor o añade la clave en local.properties.</string>
+    <string name="offline_fallback">Pasar al modo sin internet si se cae la conexión</string>
+    <string name="provider_vosk">Vosk (sin internet, en el dispositivo)</string>
+    <string name="provider_mlkit">ML Kit (sin internet, en el dispositivo)</string>
+
+    <!-- Traducción -->
+    <string name="translate_interim">Traducir mientras la persona sigue hablando</string>
+    <string name="context_sentences">Oraciones anteriores enviadas como contexto: %1$d</string>
+
+    <!-- Audio -->
+    <string name="distance_mode">Modo Distancia</string>
+    <string name="distance_mode_desc">Para un teléfono lejos de quien habla: más ganancia, supresión de ruido y detección de voz.</string>
+    <string name="gain">Ganancia digital: +%1$d dB</string>
+    <string name="agc">Control automático de ganancia</string>
+    <string name="ai_noise_suppression">Supresión de ruido con IA (RNNoise)</string>
+    <string name="system_noise_suppression">Supresión de ruido del sistema</string>
+    <string name="vad">Ignorar silencio y ruido de fondo (detección de voz)</string>
+    <string name="vad_sensitivity">Sensibilidad de la detección de voz: %1$d %%</string>
+    <string name="unprocessed_source">Usar el micrófono sin procesar si el dispositivo lo permite</string>
+
+    <!-- Pantalla -->
+    <string name="theme">Tema</string>
+    <string name="theme_system">Según el sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="transcript_font_size">Tamaño del texto original: %1$d</string>
+    <string name="translation_font_size">Tamaño de la traducción: %1$d</string>
+    <string name="keep_screen_on">Mantener la pantalla encendida durante la sesión</string>
+    <string name="show_latency">Mostrar la latencia en milisegundos</string>
+    <string name="text_preview">Y aquel Verbo fue hecho carne, y habitó entre nosotros.</string>
+
+    <!-- Lectura en voz alta -->
+    <string name="tts_enabled">Leer la traducción en voz alta</string>
+    <string name="tts_headphones_only">Solo por audífonos</string>
+    <string name="tts_rate">Velocidad: %1$s×</string>
+
+    <!-- Idioma de la interfaz -->
+    <string name="ui_language">Idioma de la app</string>
+    <string name="ui_language_system">El mismo del teléfono</string>
+
+    <!-- Comunes -->
+    <string name="cancel">Cancelar</string>
+    <string name="add">Añadir</string>
+</resources>
