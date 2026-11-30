@@ -55,14 +55,14 @@ class AudioCaptureEngine @Inject constructor(
     private val sourceSelector: AudioSourceSelector,
     private val vadFactory: VoiceActivityDetectorFactory,
     private val noiseSuppressorFactory: AiNoiseSuppressorFactory,
-) {
+) : AudioEventSource {
     private val _events = MutableSharedFlow<AudioEvent>(
         extraBufferCapacity = EVENT_BUFFER,
         onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Audio con voz para el motor de voz. Un consumidor lento pierde lo más viejo, nunca bloquea la captura. */
-    val events: SharedFlow<AudioEvent> = _events.asSharedFlow()
+    override val events: SharedFlow<AudioEvent> = _events.asSharedFlow()
 
     private val _level = MutableStateFlow(AudioLevel.SILENT)
     val level: StateFlow<AudioLevel> = _level.asStateFlow()

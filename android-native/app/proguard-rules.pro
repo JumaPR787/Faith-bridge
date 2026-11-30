@@ -24,3 +24,9 @@
 -keepclasseswithmembernames class com.faithbridge.v2.audio.dsp.RnNoise {
     native <methods>;
 }
+
+# Vosk usa JNA: las clases se enlazan por reflexión con la biblioteca nativa.
+-keep class com.sun.jna.** { *; }
+-keep class * implements com.sun.jna.** { *; }
+-keep class org.vosk.** { *; }
+-dontwarn java.awt.**

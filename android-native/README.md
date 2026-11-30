@@ -9,7 +9,7 @@ Convive con la app Flutter (`../app`) y usa el backend existente (`../backend`) 
 |---|---|---|
 | 1 | Configuración del proyecto, manifiesto, Hilt, tema, textos es/en, ajustes (DataStore) | ✅ |
 | 2 | Audio: captura, Modo Distancia, VAD, RNNoise, micrófonos externos, servicio en primer plano | ✅ |
-| 3 | Voz a texto: `SpeechEngine`, Deepgram/OpenAI/Google, Vosk sin conexión, reconexión | pendiente |
+| 3 | Voz a texto: `SpeechEngine`, Deepgram/OpenAI/Google, Vosk sin conexión, reconexión | ✅ |
 | 4 | Traducción: `Translator`, LLM por streaming, estabilizador, glosario, versículos, ML Kit | pendiente |
 | 5 | Interfaz: pantalla principal, pantalla completa, TTS, latencia y conexión | pendiente |
 | 6 | Historial: Room, exportación TXT y PDF | pendiente |
@@ -41,3 +41,19 @@ AudioRecord 48 kHz (UNPROCESSED o VOICE_RECOGNITION), bloques de 10 ms, hilo URG
 
 Código de terceros incluido: RNNoise v0.1.1 (BSD-3) en `app/src/main/cpp/rnnoise/` y
 Silero VAD v5 (MIT) en `app/src/main/assets/vad/`.
+
+## Voz a texto (módulo 3)
+
+| Motor | Conexión | Idiomas | Parciales |
+|---|---|---|---|
+| Deepgram Nova-3 / Nova-2 | directa o servidor | es, en, pt, fr (Nova-3, con «multi» para detección automática); ko, zh (Nova-2) | cada ~100–300 ms |
+| OpenAI `gpt-4o-transcribe` | directa o servidor | los 7, incluido criollo haitiano | cada ~2,5 s y al final de la frase |
+| Google STT v2 | solo servidor (gRPC) | es, en, pt, fr, ko, zh | continuos |
+| Vosk (sin internet) | en el dispositivo | es, en, pt, fr, ko, zh (modelos de 30–80 MB) | continuos |
+
+Si el motor elegido no admite el idioma, se usa el siguiente que sí. Si se cae la red, la
+app guarda hasta 15 s de voz, reconecta y la reenvía; con «modo sin internet» activo pasa a
+Vosk y vuelve a la nube cuando regresa la conexión.
+
+Modo servidor sin cuenta: el backend necesita `RELAY_ENABLED=true` y `DEVICE_TOKEN_SECRET`
+(ver `backend/.env.example`). La app pide un token por dispositivo en `POST /v2/devices`.

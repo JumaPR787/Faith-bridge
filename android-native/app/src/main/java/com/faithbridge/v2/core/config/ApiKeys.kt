@@ -20,7 +20,8 @@ class ApiKeys(
     fun hasDirectKey(provider: SttProviderId): Boolean = when (provider) {
         SttProviderId.DEEPGRAM -> deepgram.isNotBlank()
         SttProviderId.OPENAI_REALTIME -> openAi.isNotBlank()
-        SttProviderId.GOOGLE_V2 -> googleCloud.isNotBlank() && googleCloudProjectId.isNotBlank()
+        // El streaming de Google es gRPC: la app solo lo usa a través del servidor.
+        SttProviderId.GOOGLE_V2 -> false
         SttProviderId.VOSK -> true
     }
 

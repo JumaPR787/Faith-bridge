@@ -97,18 +97,21 @@ export function relayGoogle(
     const s = factory();
     const streamBase = baseMs;
     s.on("data", (r) => {
-      for (const result of r.results ?? []) {
-        const text = result.alternatives?.[0]?.transcript ?? "";
-        const endMs = streamBase + (result.resultEndOffset ? offsetMs(result.resultEndOffset) : 0);
-        lastEndMs = Math.max(lastEndMs, endMs);
-        send({
-          type: "result",
-          text,
-          isFinal: result.isFinal === true,
-          stability: result.stability ?? 0,
-          language: result.languageCode ?? languages[0] ?? null,
-          endMs,
-        });
+      // Google puede partir un resultado en varios trozos (estable + inestable): se envían unidos.
+      const results = r.results ?? [];
+      let maxEnd = 0;
+      for (const result of results) {
+        if (result.resultEndOffset) maxEnd = Math.max(maxEnd, offsetMs(result.resultEndOffset));
+      }
+      const endMs = streamBase + maxEnd;
+      lastEndMs = Math.max(lastEndMs, endMs);
+      const language = results.find((x) => x.languageCode)?.languageCode ?? languages[0] ?? null;
+      const join = (list: typeof results) => list.map((x) => (x.alternatives?.[0]?.transcript ?? "").trim()).filter(Boolean).join(" ");
+      const finals = results.filter((x) => x.isFinal === true);
+      const interims = results.filter((x) => x.isFinal !== true);
+      if (finals.length) send({ type: "result", text: join(finals), isFinal: true, stability: 1, language, endMs });
+      if (interims.length) {
+        send({ type: "result", text: join(interims), isFinal: false, stability: interims[0]?.stability ?? 0, language, endMs });
       }
     });
     s.on("error", (err) => {

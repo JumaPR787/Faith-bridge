@@ -13,9 +13,11 @@ import com.faithbridge.v2.audio.CaptureOwner
 import com.faithbridge.v2.audio.CaptureState
 import com.faithbridge.v2.core.permissions.SessionPermissions
 import com.faithbridge.v2.data.settings.SettingsRepository
+import com.faithbridge.v2.stt.SpeechRecognitionController
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -33,6 +35,7 @@ class LiveSessionService : LifecycleService() {
     @Inject lateinit var settingsRepository: SettingsRepository
     @Inject lateinit var status: LiveSessionStatus
     @Inject lateinit var notifications: LiveSessionNotifications
+    @Inject lateinit var speech: SpeechRecognitionController
 
     private var sessionJob: Job? = null
     private var wakeLock: PowerManager.WakeLock? = null
@@ -85,11 +88,20 @@ class LiveSessionService : LifecycleService() {
                 return@launch
             }
             status.running()
+            speech.start(initial)
             launch {
                 settingsRepository.settings
                     .map { it.audio }
                     .distinctUntilChanged()
                     .collect { engine.updateSettings(it) }
+            }
+            // Cambiar idioma, motor o conexión a mitad de sesión reconecta sin borrar el texto.
+            launch {
+                settingsRepository.settings
+                    .map { SpeechKey(it.languages.source, it.engines.sttProvider.name, it.engines.connectionMode.name, it.engines.backendUrl, it.engines.offlineFallback) }
+                    .distinctUntilChanged()
+                    .drop(1)
+                    .collect { speech.reconfigure(settingsRepository.settings.first()) }
             }
             launch { engine.state.collect { notifications.update(it) } }
             // Si el hilo de captura termina por su cuenta (micrófono imposible de abrir o error),
@@ -105,6 +117,7 @@ class LiveSessionService : LifecycleService() {
     private fun stopSession() {
         sessionJob?.cancel()
         sessionJob = null
+        speech.stop()
         engine.stop(CaptureOwner.SESSION)
         releaseWakeLock()
         if (status.state.value != SessionRunState.FAILED) status.idle()
@@ -131,12 +144,15 @@ class LiveSessionService : LifecycleService() {
         if (sessionJob != null) {
             sessionJob?.cancel()
             sessionJob = null
+            speech.stop()
             engine.stop(CaptureOwner.SESSION)
             if (status.state.value != SessionRunState.FAILED) status.idle()
         }
         releaseWakeLock()
         super.onDestroy()
     }
+
+    private data class SpeechKey(val source: String, val provider: String, val mode: String, val url: String, val offline: Boolean)
 
     companion object {
         const val ACTION_START = "com.faithbridge.v2.action.START_SESSION"

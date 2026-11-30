@@ -37,6 +37,11 @@ sealed interface AudioEvent {
     data class SpeechEnded(val timeNanos: Long) : AudioEvent
 }
 
+/** Fuente de eventos de audio (la captura real o una falsa en pruebas). */
+interface AudioEventSource {
+    val events: kotlinx.coroutines.flow.SharedFlow<AudioEvent>
+}
+
 /** Nivel para el medidor. dBFS: 0 = máximo digital, −60 ≈ silencio. */
 data class AudioLevel(
     val rmsDb: Float,

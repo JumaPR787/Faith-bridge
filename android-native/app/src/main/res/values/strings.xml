@@ -131,4 +131,32 @@
     <string name="notification_title">Faith Bridge is live</string>
     <string name="notification_listening">Listening · %1$s</string>
     <string name="notification_stop">Stop</string>
+    <!-- Speech to text -->
+    <string name="stt_test_title">Transcription test</string>
+    <string name="stt_test_start">Test transcription</string>
+    <string name="stt_test_stop">Stop</string>
+    <string name="stt_idle">Not transcribing.</string>
+    <string name="stt_connecting">Connecting to %1$s…</string>
+    <string name="stt_live">Live · %1$s</string>
+    <string name="stt_reconnecting">Connection lost. Reconnecting without losing audio…</string>
+    <string name="stt_offline">No internet: transcribing on the device (lower accuracy).</string>
+    <string name="stt_substituted">%1$s does not support this language or is not available; using another service.</string>
+    <string name="stt_latency">Voice → text: %1$d ms typical, %2$d ms slowest</string>
+    <string name="stt_error_quota">Today\'s limit for this device has been reached.</string>
+    <string name="stt_error_service">The Faith Bridge service is paused or at its daily limit. Try again later.</string>
+    <string name="stt_error_language">No available service recognizes this language.</string>
+    <string name="stt_error_auth">The server rejected this device.</string>
+    <string name="stt_error_config">Check the server address or the API key in Settings.</string>
+    <string name="google_proxy_only">Google Speech-to-Text works only through the Faith Bridge server.</string>
+
+    <!-- Offline models -->
+    <string name="offline_models_title">Offline speech models</string>
+    <string name="offline_models_hint">Download the model of the language that is spoken to keep transcribing if the internet drops.</string>
+    <string name="offline_model_ready">Downloaded</string>
+    <string name="offline_model_size">About %1$d MB</string>
+    <string name="offline_model_downloading">Downloading… %1$d%%</string>
+    <string name="offline_model_failed">Download failed. Try again.</string>
+    <string name="offline_model_download">Download</string>
+    <string name="offline_model_delete">Delete</string>
+    <string name="offline_models_no_creole">There is no offline model for Haitian Creole: it needs internet to transcribe.</string>
 </resources>

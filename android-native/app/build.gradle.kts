@@ -129,6 +129,8 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.okhttp)
     implementation(libs.onnxruntime.android)
+    // Vosk trae JNA como AAR (bibliotecas nativas incluidas).
+    implementation(libs.vosk.android)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

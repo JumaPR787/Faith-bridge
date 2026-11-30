@@ -207,7 +207,12 @@ private fun SettingsContent(
             )
         }
         if (state.missingSttKey) {
-            item { WarningText(stringResource(R.string.missing_key_warning, sttProviderLabel(s.engines.sttProvider))) }
+            item {
+                WarningText(
+                    if (s.engines.sttProvider == SttProviderId.GOOGLE_V2) stringResource(R.string.google_proxy_only)
+                    else stringResource(R.string.missing_key_warning, sttProviderLabel(s.engines.sttProvider)),
+                )
+            }
         }
         item {
             DropdownRow(
@@ -232,6 +237,22 @@ private fun SettingsContent(
                 onCheckedChange = { v -> viewModel.update { it.copy(engines = it.engines.copy(offlineFallback = v)) } },
             )
         }
+        item {
+            Text(
+                text = stringResource(R.string.offline_models_title),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
+            )
+        }
+        item { OfflineModelsSection() }
+        item {
+            Text(
+                text = stringResource(R.string.stt_test_title),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
+            )
+        }
+        item { TranscriptionTestSection() }
 
         // ── Traducción ────────────────────────────────────────────
         item { HorizontalDivider(modifier = Modifier.padding(top = 8.dp)) }

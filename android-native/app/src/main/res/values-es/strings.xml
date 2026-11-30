@@ -119,4 +119,32 @@
     <string name="notification_title">Faith Bridge en vivo</string>
     <string name="notification_listening">Escuchando · %1$s</string>
     <string name="notification_stop">Detener</string>
+    <!-- Voz a texto -->
+    <string name="stt_test_title">Prueba de transcripción</string>
+    <string name="stt_test_start">Probar transcripción</string>
+    <string name="stt_test_stop">Detener</string>
+    <string name="stt_idle">Sin transcribir.</string>
+    <string name="stt_connecting">Conectando con %1$s…</string>
+    <string name="stt_live">En vivo · %1$s</string>
+    <string name="stt_reconnecting">Se perdió la conexión. Reconectando sin perder audio…</string>
+    <string name="stt_offline">Sin internet: transcribiendo en el dispositivo (menos precisión).</string>
+    <string name="stt_substituted">%1$s no admite este idioma o no está disponible; se usa otro servicio.</string>
+    <string name="stt_latency">Voz → texto: %1$d ms lo habitual, %2$d ms lo más lento</string>
+    <string name="stt_error_quota">Se alcanzó el límite de hoy para este dispositivo.</string>
+    <string name="stt_error_service">El servicio de Faith Bridge está en pausa o en su límite diario. Inténtalo más tarde.</string>
+    <string name="stt_error_language">Ningún servicio disponible reconoce este idioma.</string>
+    <string name="stt_error_auth">El servidor rechazó este dispositivo.</string>
+    <string name="stt_error_config">Revisa la dirección del servidor o la clave API en Ajustes.</string>
+    <string name="google_proxy_only">Google Speech-to-Text solo funciona a través del servidor de Faith Bridge.</string>
+
+    <!-- Modelos sin internet -->
+    <string name="offline_models_title">Modelos de voz sin internet</string>
+    <string name="offline_models_hint">Descarga el modelo del idioma que se habla para seguir transcribiendo si se cae internet.</string>
+    <string name="offline_model_ready">Descargado</string>
+    <string name="offline_model_size">Unos %1$d MB</string>
+    <string name="offline_model_downloading">Descargando… %1$d %%</string>
+    <string name="offline_model_failed">La descarga falló. Inténtalo de nuevo.</string>
+    <string name="offline_model_download">Descargar</string>
+    <string name="offline_model_delete">Borrar</string>
+    <string name="offline_models_no_creole">No hay modelo sin internet para el criollo haitiano: necesita internet para transcribir.</string>
 </resources>
