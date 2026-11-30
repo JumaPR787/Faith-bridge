@@ -11,7 +11,7 @@ Convive con la app Flutter (`../app`) y usa el backend existente (`../backend`) 
 | 2 | Audio: captura, Modo Distancia, VAD, RNNoise, micrófonos externos, servicio en primer plano | ✅ |
 | 3 | Voz a texto: `SpeechEngine`, Deepgram/OpenAI/Google, Vosk sin conexión, reconexión | ✅ |
 | 4 | Traducción: `Translator`, LLM por streaming, estabilizador, glosario, versículos, ML Kit | ✅ |
-| 5 | Interfaz: pantalla principal, pantalla completa, TTS, latencia y conexión | pendiente |
+| 5 | Interfaz: pantalla principal, pantalla completa, TTS, latencia y conexión | ✅ |
 | 6 | Historial: Room, exportación TXT y PDF | pendiente |
 | 7 | Guía de compilación, claves API y lista de pruebas | pendiente |
 
@@ -72,3 +72,16 @@ Modo servidor sin cuenta: el backend necesita `RELAY_ENABLED=true` y `DEVICE_TOK
   16절» o «约翰福音3章16节»; si hay una Biblia instalada para el idioma de destino, el modelo usa su
   redacción. Biblias: importación de archivo VPL/TSV (o .zip) y catálogo de dominio público de
   ebible.org (KJV, RV1909, LSG; direcciones sin verificar).
+
+## Interfaz (módulo 5)
+
+- **Pantalla principal:** idioma que se habla ⇄ idioma de traducción (con botón de intercambio),
+  estado de la conexión, proveedor de traducción, latencia total en ms (verde < 1 s, ámbar < 1,5 s,
+  rojo), medidor del micrófono, panel original (parcial en gris) y panel de traducción (lo que aún
+  puede cambiar, atenuado), botón grande Iniciar/Detener y A−/A+.
+- **Pantalla completa:** solo la traducción, blanco sobre negro, letra 1,4× más grande, sin barras
+  del sistema y siempre encendida; un toque muestra los controles.
+- **Lectura en voz alta:** cada frase final traducida, con la voz del idioma de destino; por defecto
+  solo con audífonos (por el altavoz el micrófono volvería a captarla).
+- **Latencia UI:** se mide cuando la traducción ya está dibujada (`withFrameNanos`), desde el
+  instante en que se captó la voz.

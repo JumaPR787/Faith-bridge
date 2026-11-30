@@ -191,4 +191,30 @@
     <string name="mlkit_hint">Download the spoken language and the translation language to keep translating without internet. Quality is lower and the glossary is not applied.</string>
     <string name="mlkit_size">About 30 MB</string>
     <string name="mlkit_downloading">Downloading…</string>
+    <!-- Live screen -->
+    <string name="start_session">Start</string>
+    <string name="stop_session">Stop</string>
+    <string name="swap_languages">Swap languages</string>
+    <string name="fullscreen">Full screen for projection</string>
+    <string name="fullscreen_exit">Exit full screen</string>
+    <string name="font_smaller">Smaller text</string>
+    <string name="font_larger">Larger text</string>
+    <string name="tts_on">Reading aloud is on</string>
+    <string name="tts_off">Reading aloud is off</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_live">Live · %1$s</string>
+    <string name="status_reconnecting">Reconnecting…</string>
+    <string name="status_offline">Offline mode</string>
+    <string name="status_failed">No transcription</string>
+    <string name="latency_chip">%1$d ms (typical %2$d)</string>
+    <string name="panel_original_empty">Press Start and speak: the transcription appears here.</string>
+    <string name="panel_translation_empty">The translation appears here while the person speaks.</string>
+    <string name="translation_failed_line">not translated</string>
+    <string name="problem_foreground">Android did not allow the microphone to start. Open the app and press Start again.</string>
+    <string name="translation_error_quota">Today\'s translation limit for this device has been reached.</string>
+    <string name="translation_error_service">The translation service is paused or at its daily limit.</string>
+    <string name="translation_error_config">Check the translation service or the server address in Settings.</string>
+    <string name="translation_error_offline">No internet and no offline translation models for these languages.</string>
+    <string name="translation_error_network">Translation is having connection problems; retrying.</string>
 </resources>

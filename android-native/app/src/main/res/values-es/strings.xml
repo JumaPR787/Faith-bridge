@@ -179,4 +179,30 @@
     <string name="mlkit_hint">Descarga el idioma que se habla y el de traducción para seguir traduciendo sin internet. La calidad es menor y no se aplica el glosario.</string>
     <string name="mlkit_size">Unos 30 MB</string>
     <string name="mlkit_downloading">Descargando…</string>
+    <!-- Pantalla en vivo -->
+    <string name="start_session">Iniciar</string>
+    <string name="stop_session">Detener</string>
+    <string name="swap_languages">Intercambiar idiomas</string>
+    <string name="fullscreen">Pantalla completa para proyectar</string>
+    <string name="fullscreen_exit">Salir de pantalla completa</string>
+    <string name="font_smaller">Texto más pequeño</string>
+    <string name="font_larger">Texto más grande</string>
+    <string name="tts_on">Lectura en voz alta activada</string>
+    <string name="tts_off">Lectura en voz alta desactivada</string>
+    <string name="status_stopped">Detenido</string>
+    <string name="status_connecting">Conectando…</string>
+    <string name="status_live">En vivo · %1$s</string>
+    <string name="status_reconnecting">Reconectando…</string>
+    <string name="status_offline">Modo sin internet</string>
+    <string name="status_failed">Sin transcripción</string>
+    <string name="latency_chip">%1$d ms (habitual %2$d)</string>
+    <string name="panel_original_empty">Pulsa Iniciar y habla: aquí aparece la transcripción.</string>
+    <string name="panel_translation_empty">Aquí aparece la traducción mientras la persona habla.</string>
+    <string name="translation_failed_line">sin traducir</string>
+    <string name="problem_foreground">Android no dejó iniciar el micrófono. Abre la app y pulsa Iniciar otra vez.</string>
+    <string name="translation_error_quota">Se alcanzó el límite de traducción de hoy para este dispositivo.</string>
+    <string name="translation_error_service">El servicio de traducción está en pausa o en su límite diario.</string>
+    <string name="translation_error_config">Revisa el servicio de traducción o la dirección del servidor en Ajustes.</string>
+    <string name="translation_error_offline">Sin internet y sin modelos de traducción sin conexión para estos idiomas.</string>
+    <string name="translation_error_network">La traducción tiene problemas de conexión; se está reintentando.</string>
 </resources>

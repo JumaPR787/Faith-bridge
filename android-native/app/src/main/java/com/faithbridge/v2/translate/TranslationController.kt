@@ -36,6 +36,8 @@ data class TranslatedUtterance(
     val failed: Boolean = false,
     val provider: TranslationProviderId? = null,
     val latencyMs: Long? = null,
+    /** Captura del audio de la frase: la interfaz mide con esto la latencia total voz → pantalla. */
+    val captureTimeNanos: Long = 0,
 ) {
     val text: String get() = stable + tentative
 }
@@ -151,7 +153,9 @@ class TranslationController @Inject constructor(
         val work = works.getOrPut(u.id) { Work(u.id) }
         work.latest = u
         while (works.size > MAX_WORKS) works.remove(works.keys.first())
-        upsert(u.id) { (it ?: TranslatedUtterance(u.id, u.text, "", "", final = false)).copy(sourceText = u.text) }
+        upsert(u.id) {
+            (it ?: TranslatedUtterance(u.id, u.text, "", "", final = false, captureTimeNanos = u.captureTimeNanos)).copy(sourceText = u.text)
+        }
 
         if (u.final) {
             verses.remember(u.text)

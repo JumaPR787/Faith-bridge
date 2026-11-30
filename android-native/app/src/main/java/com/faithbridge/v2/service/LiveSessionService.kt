@@ -40,6 +40,7 @@ class LiveSessionService : LifecycleService() {
     @Inject lateinit var speech: SpeechRecognitionController
     @Inject lateinit var translation: TranslationController
     @Inject lateinit var glossary: GlossaryRepository
+    @Inject lateinit var speaker: TranslationSpeaker
 
     private var sessionJob: Job? = null
     private var wakeLock: PowerManager.WakeLock? = null
@@ -95,6 +96,7 @@ class LiveSessionService : LifecycleService() {
             // Los términos del glosario ayudan al motor de voz a reconocer nombres y términos bíblicos.
             speech.start(initial, glossary.keyterms(initial.languages.source))
             translation.start(initial)
+            speaker.start()
             launch {
                 settingsRepository.settings
                     .map { it.audio }
@@ -134,6 +136,7 @@ class LiveSessionService : LifecycleService() {
     private fun stopSession() {
         sessionJob?.cancel()
         sessionJob = null
+        speaker.stop()
         translation.stop()
         speech.stop()
         engine.stop(CaptureOwner.SESSION)
@@ -162,6 +165,7 @@ class LiveSessionService : LifecycleService() {
         if (sessionJob != null) {
             sessionJob?.cancel()
             sessionJob = null
+            speaker.stop()
             translation.stop()
             speech.stop()
             engine.stop(CaptureOwner.SESSION)
