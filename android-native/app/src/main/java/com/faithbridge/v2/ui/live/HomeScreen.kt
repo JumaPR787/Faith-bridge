@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Fullscreen
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.TextDecrease
 import androidx.compose.material.icons.filled.TextIncrease
@@ -52,6 +53,7 @@ import com.faithbridge.v2.ui.components.LevelMeter
 fun HomeScreen(
     onOpenSettings: () -> Unit,
     onOpenFullscreen: () -> Unit,
+    onOpenHistory: () -> Unit,
     viewModel: LiveViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -92,6 +94,9 @@ fun HomeScreen(
                             if (s.speech.ttsEnabled) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
                             contentDescription = stringResource(if (s.speech.ttsEnabled) R.string.tts_on else R.string.tts_off),
                         )
+                    }
+                    IconButton(onClick = onOpenHistory) {
+                        Icon(Icons.Filled.History, contentDescription = stringResource(R.string.history_title))
                     }
                     IconButton(onClick = onOpenFullscreen) {
                         Icon(Icons.Filled.Fullscreen, contentDescription = stringResource(R.string.fullscreen))

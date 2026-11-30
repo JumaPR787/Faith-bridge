@@ -23,13 +23,18 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): FaithBridgeDatabase =
-        Room.databaseBuilder(context, FaithBridgeDatabase::class.java, FaithBridgeDatabase.NAME).build()
+        Room.databaseBuilder(context, FaithBridgeDatabase::class.java, FaithBridgeDatabase.NAME)
+            .addMigrations(FaithBridgeDatabase.MIGRATION_1_2)
+            .build()
 
     @Provides
     fun provideGlossaryDao(db: FaithBridgeDatabase): GlossaryDao = db.glossaryDao()
 
     @Provides
     fun provideBibleDao(db: FaithBridgeDatabase): BibleDao = db.bibleDao()
+
+    @Provides
+    fun provideHistoryDao(db: FaithBridgeDatabase): com.faithbridge.v2.data.db.HistoryDao = db.historyDao()
 }
 
 @Module

@@ -125,6 +125,11 @@ data class SpeechOutputSettings(
     val rate: Float = 1.0f,
 )
 
+data class HistorySettings(
+    /** Guardar cada sesión (original y traducción) en el teléfono. Nunca se guarda el audio. */
+    val saveSessions: Boolean = true,
+)
+
 data class AppSettings(
     val languages: LanguageSettings = LanguageSettings(),
     val engines: EngineSettings = EngineSettings(),
@@ -132,6 +137,7 @@ data class AppSettings(
     val audio: AudioSettings = AudioSettings(),
     val display: DisplaySettings = DisplaySettings(),
     val speech: SpeechOutputSettings = SpeechOutputSettings(),
+    val history: HistorySettings = HistorySettings(),
 ) {
     /** Corrige cualquier valor fuera de rango o incoherente antes de usarlo o guardarlo. */
     fun sanitized(): AppSettings {

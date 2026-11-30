@@ -205,4 +205,25 @@
     <string name="translation_error_config">Revisa el servicio de traducción o la dirección del servidor en Ajustes.</string>
     <string name="translation_error_offline">Sin internet y sin modelos de traducción sin conexión para estos idiomas.</string>
     <string name="translation_error_network">La traducción tiene problemas de conexión; se está reintentando.</string>
+    <!-- Historial -->
+    <string name="history_title">Historial</string>
+    <string name="history_empty">Todavía no hay sesiones guardadas.</string>
+    <string name="history_untitled">Sesión</string>
+    <string name="history_row">%1$s · %2$s → %3$s · %4$d frases</string>
+    <string name="history_delete_all">Borrar todas las sesiones</string>
+    <string name="history_delete_all_confirm">Se borrarán de este teléfono todas las sesiones guardadas.</string>
+    <string name="history_save">Guardar las sesiones en este teléfono</string>
+    <string name="history_save_desc">Solo el texto (original y traducción). El audio nunca se guarda.</string>
+    <string name="export_save_txt">Guardar TXT</string>
+    <string name="export_save_pdf">Guardar PDF</string>
+    <string name="export_share">Compartir</string>
+    <string name="export_share_txt">Compartir como TXT</string>
+    <string name="export_share_pdf">Compartir como PDF</string>
+    <string name="export_saved">Archivo guardado.</string>
+    <string name="export_failed">No se pudo crear el archivo.</string>
+    <string name="export_title">Faith Bridge — transcripción de la sesión</string>
+    <string name="export_date">Fecha</string>
+    <string name="export_languages">Idiomas</string>
+    <string name="export_original">Original</string>
+    <string name="export_translation">Traducción</string>
 </resources>

@@ -13,6 +13,7 @@ import com.faithbridge.v2.domain.model.AppSettings
 import com.faithbridge.v2.domain.model.AudioSettings
 import com.faithbridge.v2.domain.model.DisplaySettings
 import com.faithbridge.v2.domain.model.EngineSettings
+import com.faithbridge.v2.domain.model.HistorySettings
 import com.faithbridge.v2.domain.model.Language
 import com.faithbridge.v2.domain.model.LanguageSettings
 import com.faithbridge.v2.domain.model.SpeechOutputSettings
@@ -94,6 +95,9 @@ class DataStoreSettingsRepository @Inject constructor(
                 headphonesOnly = this[Keys.TTS_HEADPHONES_ONLY] ?: d.speech.headphonesOnly,
                 rate = this[Keys.TTS_RATE] ?: d.speech.rate,
             ),
+            history = HistorySettings(
+                saveSessions = this[Keys.SAVE_SESSIONS] ?: d.history.saveSessions,
+            ),
         ).sanitized()
     }
 
@@ -133,6 +137,8 @@ class DataStoreSettingsRepository @Inject constructor(
         this[Keys.TTS_ENABLED] = s.speech.ttsEnabled
         this[Keys.TTS_HEADPHONES_ONLY] = s.speech.headphonesOnly
         this[Keys.TTS_RATE] = s.speech.rate
+
+        this[Keys.SAVE_SESSIONS] = s.history.saveSessions
     }
 
     private fun <T> decode(raw: String?, serializer: kotlinx.serialization.KSerializer<T>): T? =
@@ -176,5 +182,7 @@ class DataStoreSettingsRepository @Inject constructor(
         val TTS_ENABLED = booleanPreferencesKey("tts_enabled")
         val TTS_HEADPHONES_ONLY = booleanPreferencesKey("tts_headphones_only")
         val TTS_RATE = floatPreferencesKey("tts_rate")
+
+        val SAVE_SESSIONS = booleanPreferencesKey("history_save_sessions")
     }
 }

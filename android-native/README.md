@@ -12,7 +12,7 @@ Convive con la app Flutter (`../app`) y usa el backend existente (`../backend`) 
 | 3 | Voz a texto: `SpeechEngine`, Deepgram/OpenAI/Google, Vosk sin conexión, reconexión | ✅ |
 | 4 | Traducción: `Translator`, LLM por streaming, estabilizador, glosario, versículos, ML Kit | ✅ |
 | 5 | Interfaz: pantalla principal, pantalla completa, TTS, latencia y conexión | ✅ |
-| 6 | Historial: Room, exportación TXT y PDF | pendiente |
+| 6 | Historial: Room, exportación TXT y PDF | ✅ |
 | 7 | Guía de compilación, claves API y lista de pruebas | pendiente |
 
 ## Compilar (resumen; la guía completa llega en el módulo 7)
@@ -85,3 +85,10 @@ Modo servidor sin cuenta: el backend necesita `RELAY_ENABLED=true` y `DEVICE_TOK
   solo con audífonos (por el altavoz el micrófono volvería a captarla).
 - **Latencia UI:** se mide cuando la traducción ya está dibujada (`withFrameNanos`), desde el
   instante en que se captó la voz.
+
+## Historial (módulo 6)
+
+Cada sesión se guarda mientras avanza (Room, base de datos versión 2 con migración desde la 1:
+no se pierde el glosario ni las Biblias). Solo texto: original y traducción, nunca audio. Se
+puede buscar, borrar, guardar como TXT o PDF (selector del sistema) o compartir (FileProvider).
+Se desactiva en Ajustes → Historial.

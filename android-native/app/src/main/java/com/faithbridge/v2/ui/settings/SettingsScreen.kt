@@ -307,6 +307,18 @@ private fun SettingsContent(
         item { SectionHeader(stringResource(R.string.section_speech_output)) }
         item { SpeechSection(s, viewModel) }
 
+        // ── Historial ─────────────────────────────────────────────
+        item { HorizontalDivider(modifier = Modifier.padding(top = 8.dp)) }
+        item { SectionHeader(stringResource(R.string.history_title)) }
+        item {
+            SwitchRow(
+                title = stringResource(R.string.history_save),
+                subtitle = stringResource(R.string.history_save_desc),
+                checked = s.history.saveSessions,
+                onCheckedChange = { v -> viewModel.update { it.copy(history = it.history.copy(saveSessions = v)) } },
+            )
+        }
+
         // ── Idioma de la interfaz ─────────────────────────────────
         item { HorizontalDivider(modifier = Modifier.padding(top = 8.dp)) }
         item { SectionHeader(stringResource(R.string.section_interface)) }

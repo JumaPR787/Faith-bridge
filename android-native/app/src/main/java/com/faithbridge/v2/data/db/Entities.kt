@@ -1,6 +1,7 @@
 package com.faithbridge.v2.data.db
 
 import androidx.room.Entity
+import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
@@ -38,4 +39,34 @@ data class BibleVerseEntity(
     val chapter: Int,
     val verse: Int,
     val text: String,
+)
+
+/** Una sesión en vivo guardada en el historial. */
+@Entity(tableName = "sessions")
+data class SessionEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val startedAt: Long,
+    val endedAt: Long? = null,
+    val sourceLanguage: String,
+    val targetLanguage: String,
+    val title: String = "",
+    val segmentCount: Int = 0,
+)
+
+/** Una frase de una sesión: original y traducción. [utteranceId] es el id de la frase en la sesión. */
+@Entity(
+    tableName = "session_segments",
+    primaryKeys = ["sessionId", "utteranceId"],
+    foreignKeys = [
+        ForeignKey(entity = SessionEntity::class, parentColumns = ["id"], childColumns = ["sessionId"], onDelete = ForeignKey.CASCADE),
+    ],
+    indices = [Index("sessionId")],
+)
+data class SegmentEntity(
+    val sessionId: Long,
+    val utteranceId: Long,
+    val sourceText: String,
+    val translatedText: String? = null,
+    val language: String? = null,
+    val createdAt: Long,
 )

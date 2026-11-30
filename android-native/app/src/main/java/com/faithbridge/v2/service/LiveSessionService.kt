@@ -41,6 +41,7 @@ class LiveSessionService : LifecycleService() {
     @Inject lateinit var translation: TranslationController
     @Inject lateinit var glossary: GlossaryRepository
     @Inject lateinit var speaker: TranslationSpeaker
+    @Inject lateinit var recorder: com.faithbridge.v2.history.SessionRecorder
 
     private var sessionJob: Job? = null
     private var wakeLock: PowerManager.WakeLock? = null
@@ -97,6 +98,7 @@ class LiveSessionService : LifecycleService() {
             speech.start(initial, glossary.keyterms(initial.languages.source))
             translation.start(initial)
             speaker.start()
+            recorder.start(initial)
             launch {
                 settingsRepository.settings
                     .map { it.audio }
@@ -136,6 +138,7 @@ class LiveSessionService : LifecycleService() {
     private fun stopSession() {
         sessionJob?.cancel()
         sessionJob = null
+        recorder.stop()
         speaker.stop()
         translation.stop()
         speech.stop()
@@ -165,6 +168,7 @@ class LiveSessionService : LifecycleService() {
         if (sessionJob != null) {
             sessionJob?.cancel()
             sessionJob = null
+            recorder.stop()
             speaker.stop()
             translation.stop()
             speech.stop()

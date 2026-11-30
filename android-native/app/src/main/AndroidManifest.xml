@@ -56,11 +56,22 @@
             </intent-filter>
         </activity>
 
-        <!-- Sesión en vivo: captura, transcripción y traducción (implementado en el módulo 2) -->
+        <!-- Sesión en vivo: captura, transcripción, traducción, voz e historial -->
         <service
             android:name=".service.LiveSessionService"
             android:exported="false"
             android:foregroundServiceType="microphone" />
+
+        <!-- Compartir exportaciones del historial (TXT/PDF) sin permisos de almacenamiento -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.exports"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
         <!-- Guarda el idioma de la interfaz elegido en la app (AppCompat, API < 33) -->
         <service

@@ -217,4 +217,25 @@
     <string name="translation_error_config">Check the translation service or the server address in Settings.</string>
     <string name="translation_error_offline">No internet and no offline translation models for these languages.</string>
     <string name="translation_error_network">Translation is having connection problems; retrying.</string>
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_empty">No saved sessions yet.</string>
+    <string name="history_untitled">Session</string>
+    <string name="history_row">%1$s · %2$s → %3$s · %4$d sentences</string>
+    <string name="history_delete_all">Delete all sessions</string>
+    <string name="history_delete_all_confirm">All saved sessions will be deleted from this phone.</string>
+    <string name="history_save">Save sessions on this phone</string>
+    <string name="history_save_desc">Text only (original and translation). Audio is never saved.</string>
+    <string name="export_save_txt">Save TXT</string>
+    <string name="export_save_pdf">Save PDF</string>
+    <string name="export_share">Share</string>
+    <string name="export_share_txt">Share as TXT</string>
+    <string name="export_share_pdf">Share as PDF</string>
+    <string name="export_saved">File saved.</string>
+    <string name="export_failed">Could not create the file.</string>
+    <string name="export_title">Faith Bridge — session transcript</string>
+    <string name="export_date">Date</string>
+    <string name="export_languages">Languages</string>
+    <string name="export_original">Original</string>
+    <string name="export_translation">Translation</string>
 </resources>
