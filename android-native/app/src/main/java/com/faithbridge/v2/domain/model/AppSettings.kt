@@ -104,8 +104,11 @@ data class AudioSettings(
     val vadThreshold: Float = 0.5f,
     /** Usar AudioSource.UNPROCESSED cuando el dispositivo lo admite. */
     val preferUnprocessed: Boolean = true,
-    /** Id de AudioDeviceInfo elegido, o null para el micrófono predeterminado. */
-    val preferredInputDeviceId: Int? = null,
+    /**
+     * Clave estable del micrófono elegido (tipo, nombre y dirección), o null para el predeterminado.
+     * No se guarda el id de AudioDeviceInfo porque cambia cada vez que se reconecta el dispositivo.
+     */
+    val preferredInputDeviceKey: String? = null,
 )
 
 data class DisplaySettings(
@@ -147,7 +150,7 @@ data class AppSettings(
                     SettingsLimits.VAD_THRESHOLD.start,
                     SettingsLimits.VAD_THRESHOLD.endInclusive,
                 ),
-                preferredInputDeviceId = audio.preferredInputDeviceId?.takeIf { it > 0 },
+                preferredInputDeviceKey = audio.preferredInputDeviceKey?.trim()?.takeIf { it.isNotEmpty() },
             ),
             display = display.copy(
                 transcriptFontSp = display.transcriptFontSp.coerceIn(SettingsLimits.FONT_SP),

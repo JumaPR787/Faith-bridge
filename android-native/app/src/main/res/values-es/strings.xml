@@ -79,4 +79,44 @@
     <!-- Comunes -->
     <string name="cancel">Cancelar</string>
     <string name="add">Añadir</string>
+    <!-- Micrófono -->
+    <string name="mic_input">Micrófono</string>
+    <string name="mic_default">Automático (el del teléfono)</string>
+    <string name="mic_disconnected">Micrófono guardado (no conectado)</string>
+    <string name="mic_kind_builtin">Micrófono del teléfono</string>
+    <string name="mic_kind_wired">Audífonos con cable</string>
+    <string name="mic_kind_usb">USB</string>
+    <string name="mic_kind_bluetooth">Bluetooth</string>
+    <string name="mic_kind_line">Entrada de línea (consola)</string>
+    <string name="mic_kind_other">Otra entrada</string>
+    <string name="mic_external_hint">Para una consola de sonido usa una interfaz de audio USB o un cable de línea a audífonos. Los micrófonos Bluetooth llegan como máximo a 16 kHz.</string>
+    <string name="mic_test_start">Probar micrófono</string>
+    <string name="mic_test_stop">Detener prueba</string>
+    <string name="mic_test_session_active">Una sesión en vivo está usando el micrófono.</string>
+    <string name="permission_mic_denied">Faith Bridge necesita acceso al micrófono. Permítelo en los ajustes del teléfono.</string>
+
+    <!-- Medidor de nivel -->
+    <string name="level_description">Nivel de audio %1$d decibelios</string>
+    <string name="level_gain">ganancia +%1$d dB</string>
+    <string name="level_speech">voz detectada</string>
+    <string name="level_clipping">La señal se distorsiona en el micrófono: baja la salida de la consola o aleja el teléfono.</string>
+
+    <!-- Estado de la captura -->
+    <string name="capture_starting">Abriendo el micrófono…</string>
+    <string name="capture_failed">El micrófono se detuvo de forma inesperada.</string>
+    <string name="capture_mic_unavailable">No se puede abrir el micrófono. Puede que otra app lo esté usando.</string>
+    <string name="capture_silenced">Android silenció el micrófono (otra app está grabando o el micrófono está bloqueado).</string>
+    <string name="capture_rnnoise_on">supresión de ruido con IA</string>
+    <string name="capture_system_ns_on">supresión de ruido del sistema</string>
+    <string name="capture_vad_silero">detección de voz (Silero)</string>
+    <string name="capture_vad_energy">detección de voz (básica)</string>
+    <string name="capture_rnnoise_unavailable">La supresión de ruido con IA no está disponible con este micrófono.</string>
+    <string name="capture_preferred_missing">El micrófono elegido no está conectado; se usa el del teléfono.</string>
+
+    <!-- Notificación de la sesión -->
+    <string name="notification_channel_name">Sesión en vivo</string>
+    <string name="notification_channel_desc">Indica que Faith Bridge está escuchando y permite detenerlo.</string>
+    <string name="notification_title">Faith Bridge en vivo</string>
+    <string name="notification_listening">Escuchando · %1$s</string>
+    <string name="notification_stop">Detener</string>
 </resources>

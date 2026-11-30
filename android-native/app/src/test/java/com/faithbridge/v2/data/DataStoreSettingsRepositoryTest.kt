@@ -50,7 +50,7 @@ class DataStoreSettingsRepositoryTest {
                 languages = it.languages.withCustomAdded(Language("sw", "Kiswahili")).withTarget("sw"),
                 engines = it.engines.copy(sttProvider = SttProviderId.VOSK, connectionMode = ConnectionMode.DIRECT),
                 display = it.display.copy(themeMode = ThemeMode.DARK, translationFontSp = 40),
-                audio = it.audio.copy(distanceMode = true, preferredInputDeviceId = 7),
+                audio = it.audio.copy(distanceMode = true, preferredInputDeviceKey = "USB:usb-console"),
             )
         }
         val s = repository.settings.first()
@@ -61,10 +61,10 @@ class DataStoreSettingsRepositoryTest {
         assertEquals(ThemeMode.DARK, s.display.themeMode)
         assertEquals(40, s.display.translationFontSp)
         assertEquals(true, s.audio.distanceMode)
-        assertEquals(7, s.audio.preferredInputDeviceId)
+        assertEquals("USB:usb-console", s.audio.preferredInputDeviceKey)
 
-        repository.update { it.copy(audio = it.audio.copy(preferredInputDeviceId = null)) }
-        assertEquals(null, repository.settings.first().audio.preferredInputDeviceId)
+        repository.update { it.copy(audio = it.audio.copy(preferredInputDeviceKey = null)) }
+        assertEquals(null, repository.settings.first().audio.preferredInputDeviceKey)
     }
 
     @Test

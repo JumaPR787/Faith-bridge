@@ -89,4 +89,46 @@
     <!-- Common -->
     <string name="cancel">Cancel</string>
     <string name="add">Add</string>
+    <!-- Microphone -->
+    <string name="mic_input">Microphone</string>
+    <string name="mic_default">Automatic (phone default)</string>
+    <string name="mic_disconnected">Saved microphone (not connected)</string>
+    <string name="mic_kind_builtin">Phone microphone</string>
+    <string name="mic_kind_wired">Wired headset</string>
+    <string name="mic_kind_usb">USB</string>
+    <string name="mic_kind_bluetooth">Bluetooth</string>
+    <string name="mic_kind_line">Line input (sound desk)</string>
+    <string name="mic_kind_other">Other input</string>
+    <string name="mic_external_hint">For a sound desk use a USB audio interface or a line-to-headset cable. Bluetooth microphones are limited to 16 kHz.</string>
+    <string name="mic_test_start">Test microphone</string>
+    <string name="mic_test_stop">Stop test</string>
+    <string name="mic_test_session_active">A live session is using the microphone.</string>
+    <string name="permission_mic_denied">Faith Bridge needs microphone access. Allow it in the phone settings.</string>
+
+    <!-- Level meter -->
+    <string name="level_description">Audio level %1$d decibels</string>
+    <string name="level_db" translatable="false">%1$d dBFS</string>
+    <string name="level_gain">gain +%1$d dB</string>
+    <string name="level_speech">voice detected</string>
+    <string name="level_clipping">The signal is distorting at the microphone: lower the sound desk output or move the phone away.</string>
+
+    <!-- Capture status -->
+    <string name="capture_starting">Opening the microphone…</string>
+    <string name="capture_failed">The microphone stopped unexpectedly.</string>
+    <string name="capture_mic_unavailable">Cannot open the microphone. Another app may be using it.</string>
+    <string name="capture_silenced">Android muted the microphone (another app is recording or the microphone is blocked).</string>
+    <string name="capture_running_detail" translatable="false">%1$s · %2$d kHz · %3$s</string>
+    <string name="capture_rnnoise_on">AI noise suppression</string>
+    <string name="capture_system_ns_on">system noise suppression</string>
+    <string name="capture_vad_silero">voice detection (Silero)</string>
+    <string name="capture_vad_energy">voice detection (basic)</string>
+    <string name="capture_rnnoise_unavailable">AI noise suppression is not available with this microphone.</string>
+    <string name="capture_preferred_missing">The chosen microphone is not connected; using the phone default.</string>
+
+    <!-- Live session notification -->
+    <string name="notification_channel_name">Live session</string>
+    <string name="notification_channel_desc">Shows that Faith Bridge is listening and lets you stop it.</string>
+    <string name="notification_title">Faith Bridge is live</string>
+    <string name="notification_listening">Listening · %1$s</string>
+    <string name="notification_stop">Stop</string>
 </resources>

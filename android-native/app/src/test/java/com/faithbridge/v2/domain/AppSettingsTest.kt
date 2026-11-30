@@ -22,7 +22,7 @@ class AppSettingsTest {
         val s = AppSettings(
             engines = EngineSettings(backendUrl = "  https://api.example.com  "),
             translation = TranslationSettings(contextSentences = 10, bibleVersions = mapOf("es" to "rv1909", "xx" to "kjv", "en" to " ")),
-            audio = AudioSettings(gainDb = 99, vadThreshold = 0f, preferredInputDeviceId = 0),
+            audio = AudioSettings(gainDb = 99, vadThreshold = 0f, preferredInputDeviceKey = "   "),
             display = DisplaySettings(transcriptFontSp = 2, translationFontSp = 500),
             speech = SpeechOutputSettings(rate = 5f),
         ).sanitized()
@@ -32,7 +32,7 @@ class AppSettingsTest {
         assertEquals(mapOf("es" to "rv1909"), s.translation.bibleVersions)
         assertEquals(30, s.audio.gainDb)
         assertEquals(0.1f, s.audio.vadThreshold, 0.0001f)
-        assertNull(s.audio.preferredInputDeviceId)
+        assertNull(s.audio.preferredInputDeviceKey)
         assertEquals(14, s.display.transcriptFontSp)
         assertEquals(96, s.display.translationFontSp)
         assertEquals(2.0f, s.speech.rate, 0.0001f)

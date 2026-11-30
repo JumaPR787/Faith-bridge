@@ -300,6 +300,7 @@ private fun AudioSection(s: AppSettings, viewModel: SettingsViewModel) {
         viewModel.update { it.copy(audio = transform(it.audio)) }
 
     Column {
+        MicrophoneSection()
         SwitchRow(
             title = stringResource(R.string.distance_mode),
             subtitle = stringResource(R.string.distance_mode_desc),

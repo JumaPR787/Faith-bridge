@@ -80,7 +80,7 @@ class DataStoreSettingsRepository @Inject constructor(
                 vadEnabled = this[Keys.VAD] ?: d.audio.vadEnabled,
                 vadThreshold = this[Keys.VAD_THRESHOLD] ?: d.audio.vadThreshold,
                 preferUnprocessed = this[Keys.PREFER_UNPROCESSED] ?: d.audio.preferUnprocessed,
-                preferredInputDeviceId = this[Keys.INPUT_DEVICE_ID] ?: d.audio.preferredInputDeviceId,
+                preferredInputDeviceKey = this[Keys.INPUT_DEVICE_KEY] ?: d.audio.preferredInputDeviceKey,
             ),
             display = DisplaySettings(
                 themeMode = enumOr(this[Keys.THEME], d.display.themeMode),
@@ -121,8 +121,8 @@ class DataStoreSettingsRepository @Inject constructor(
         this[Keys.VAD] = s.audio.vadEnabled
         this[Keys.VAD_THRESHOLD] = s.audio.vadThreshold
         this[Keys.PREFER_UNPROCESSED] = s.audio.preferUnprocessed
-        val deviceId = s.audio.preferredInputDeviceId
-        if (deviceId == null) remove(Keys.INPUT_DEVICE_ID) else this[Keys.INPUT_DEVICE_ID] = deviceId
+        val deviceKey = s.audio.preferredInputDeviceKey
+        if (deviceKey == null) remove(Keys.INPUT_DEVICE_KEY) else this[Keys.INPUT_DEVICE_KEY] = deviceKey
 
         this[Keys.THEME] = s.display.themeMode.name
         this[Keys.TRANSCRIPT_FONT] = s.display.transcriptFontSp
@@ -165,7 +165,7 @@ class DataStoreSettingsRepository @Inject constructor(
         val VAD = booleanPreferencesKey("audio_vad")
         val VAD_THRESHOLD = floatPreferencesKey("audio_vad_threshold")
         val PREFER_UNPROCESSED = booleanPreferencesKey("audio_prefer_unprocessed")
-        val INPUT_DEVICE_ID = intPreferencesKey("audio_input_device_id")
+        val INPUT_DEVICE_KEY = stringPreferencesKey("audio_input_device_key")
 
         val THEME = stringPreferencesKey("display_theme")
         val TRANSCRIPT_FONT = intPreferencesKey("display_transcript_sp")

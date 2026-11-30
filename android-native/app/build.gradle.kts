@@ -45,6 +45,12 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
 
+        // RNNoise (C) para las ABIs de teléfonos reales y del emulador x86_64.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+        externalNativeBuild {
+            cmake { arguments += listOf("-DANDROID_STL=none") }
+        }
+
         buildConfigField("String", "BACKEND_URL", quoted(secret("FAITHBRIDGE_BACKEND_URL")))
     }
 
@@ -65,6 +71,14 @@ android {
         }
     }
 
+    ndkVersion = "27.0.12077973"
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -78,6 +92,12 @@ android {
     }
     packaging {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+        // Bibliotecas nativas sin comprimir y alineadas: se cargan directo del APK.
+        jniLibs { useLegacyPackaging = false }
+    }
+    androidResources {
+        // El modelo de Silero se lee entero a memoria; sin comprimir se abre más rápido.
+        noCompress += "onnx"
     }
     testOptions {
         unitTests.isReturnDefaultValues = true
@@ -108,6 +128,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.okhttp)
+    implementation(libs.onnxruntime.android)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
