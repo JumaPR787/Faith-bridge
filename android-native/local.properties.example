@@ -1,0 +1,19 @@
+# Copia este archivo como «local.properties» (NO se sube a git) y completa lo que uses.
+# Android Studio escribe sdk.dir automáticamente.
+# sdk.dir=/ruta/a/Android/Sdk
+
+# ── Modo proxy (recomendado): la app habla con tu servidor y las claves viven allí.
+FAITHBRIDGE_BACKEND_URL=https://faithbridge-api.example.com
+
+# ── Modo directo (solo para pruebas de desarrollo): la app llama a cada proveedor.
+# Estas claves quedan dentro del APK y cualquiera puede extraerlas.
+# Por eso las compilaciones «release» las dejan vacías, salvo que actives la opción de abajo.
+DEEPGRAM_API_KEY=
+ANTHROPIC_API_KEY=
+OPENAI_API_KEY=
+GEMINI_API_KEY=
+GOOGLE_CLOUD_API_KEY=
+GOOGLE_CLOUD_PROJECT_ID=
+
+# Solo si entiendes el riesgo: incluir las claves también en «release».
+faithbridge.allowDirectKeysInRelease=false

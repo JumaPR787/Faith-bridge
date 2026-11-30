@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navegación -->
+    <string name="nav_back">Atrás</string>
+    <string name="settings_title">Ajustes</string>
+
+    <!-- Secciones -->
+    <string name="section_languages">Idiomas</string>
+    <string name="section_engines">Servicios de voz y traducción</string>
+    <string name="section_translation">Traducción</string>
+    <string name="section_audio">Micrófono</string>
+    <string name="section_display">Pantalla</string>
+    <string name="section_speech_output">Lectura en voz alta</string>
+    <string name="section_interface">Idioma de la app</string>
+
+    <!-- Idiomas -->
+    <string name="source_language">Idioma que se habla</string>
+    <string name="target_language">Traducir a</string>
+    <string name="auto_detect">Detectar automáticamente</string>
+    <string name="no_translation">Sin traducción (solo transcripción)</string>
+    <string name="custom_languages">Idiomas añadidos</string>
+    <string name="add_language">Añadir idioma</string>
+    <string name="add_language_hint">Cualquier idioma que conozca el modelo de traducción. El reconocimiento de voz y la traducción sin internet dependen de cada proveedor.</string>
+    <string name="language_code">Código (BCP-47, p. ej. de, ja, sw)</string>
+    <string name="language_name">Nombre</string>
+    <string name="remove_language">Quitar %1$s</string>
+    <string name="error_language_code">Usa un código válido como «de» o «pt-BR».</string>
+    <string name="error_language_exists">Ese idioma ya está en la lista.</string>
+    <string name="error_language_name">Escribe el nombre del idioma.</string>
+
+    <!-- Servicios -->
+    <string name="stt_provider">Voz a texto</string>
+    <string name="translation_provider">Traducción</string>
+    <string name="connection_mode">Conexión</string>
+    <string name="connection_proxy">A través del servidor Faith Bridge (recomendado)</string>
+    <string name="connection_direct">Directa al proveedor (prueba de desarrollo)</string>
+    <string name="backend_url">Dirección del servidor</string>
+    <string name="error_backend_url">Usa una dirección que empiece con https:// (http:// solo para un servidor local).</string>
+    <string name="missing_key_warning">Esta compilación no tiene clave API de %1$s. Usa la conexión por servidor o añade la clave en local.properties.</string>
+    <string name="offline_fallback">Pasar al modo sin internet si se cae la conexión</string>
+    <string name="provider_vosk">Vosk (sin internet, en el dispositivo)</string>
+    <string name="provider_mlkit">ML Kit (sin internet, en el dispositivo)</string>
+
+    <!-- Traducción -->
+    <string name="translate_interim">Traducir mientras la persona sigue hablando</string>
+    <string name="context_sentences">Oraciones anteriores enviadas como contexto: %1$d</string>
+
+    <!-- Audio -->
+    <string name="distance_mode">Modo Distancia</string>
+    <string name="distance_mode_desc">Para un teléfono lejos de quien habla: más ganancia, supresión de ruido y detección de voz.</string>
+    <string name="gain">Ganancia digital: +%1$d dB</string>
+    <string name="agc">Control automático de ganancia</string>
+    <string name="ai_noise_suppression">Supresión de ruido con IA (RNNoise)</string>
+    <string name="system_noise_suppression">Supresión de ruido del sistema</string>
+    <string name="vad">Ignorar silencio y ruido de fondo (detección de voz)</string>
+    <string name="vad_sensitivity">Sensibilidad de la detección de voz: %1$d %%</string>
+    <string name="unprocessed_source">Usar el micrófono sin procesar si el dispositivo lo permite</string>
+
+    <!-- Pantalla -->
+    <string name="theme">Tema</string>
+    <string name="theme_system">Según el sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="transcript_font_size">Tamaño del texto original: %1$d</string>
+    <string name="translation_font_size">Tamaño de la traducción: %1$d</string>
+    <string name="keep_screen_on">Mantener la pantalla encendida durante la sesión</string>
+    <string name="show_latency">Mostrar la latencia en milisegundos</string>
+    <string name="text_preview">Y aquel Verbo fue hecho carne, y habitó entre nosotros.</string>
+
+    <!-- Lectura en voz alta -->
+    <string name="tts_enabled">Leer la traducción en voz alta</string>
+    <string name="tts_headphones_only">Solo por audífonos</string>
+    <string name="tts_rate">Velocidad: %1$s×</string>
+
+    <!-- Idioma de la interfaz -->
+    <string name="ui_language">Idioma de la app</string>
+    <string name="ui_language_system">El mismo del teléfono</string>
+
+    <!-- Comunes -->
+    <string name="cancel">Cancelar</string>
+    <string name="add">Añadir</string>
+    <!-- Micrófono -->
+    <string name="mic_input">Micrófono</string>
+    <string name="mic_default">Automático (el del teléfono)</string>
+    <string name="mic_disconnected">Micrófono guardado (no conectado)</string>
+    <string name="mic_kind_builtin">Micrófono del teléfono</string>
+    <string name="mic_kind_wired">Audífonos con cable</string>
+    <string name="mic_kind_usb">USB</string>
+    <string name="mic_kind_bluetooth">Bluetooth</string>
+    <string name="mic_kind_line">Entrada de línea (consola)</string>
+    <string name="mic_kind_other">Otra entrada</string>
+    <string name="mic_external_hint">Para una consola de sonido usa una interfaz de audio USB o un cable de línea a audífonos. Los micrófonos Bluetooth llegan como máximo a 16 kHz.</string>
+    <string name="mic_test_start">Probar micrófono</string>
+    <string name="mic_test_stop">Detener prueba</string>
+    <string name="mic_test_session_active">Una sesión en vivo está usando el micrófono.</string>
+    <string name="permission_mic_denied">Faith Bridge necesita acceso al micrófono. Permítelo en los ajustes del teléfono.</string>
+
+    <!-- Medidor de nivel -->
+    <string name="level_description">Nivel de audio %1$d decibelios</string>
+    <string name="level_gain">ganancia +%1$d dB</string>
+    <string name="level_speech">voz detectada</string>
+    <string name="level_clipping">La señal se distorsiona en el micrófono: baja la salida de la consola o aleja el teléfono.</string>
+
+    <!-- Estado de la captura -->
+    <string name="capture_starting">Abriendo el micrófono…</string>
+    <string name="capture_failed">El micrófono se detuvo de forma inesperada.</string>
+    <string name="capture_mic_unavailable">No se puede abrir el micrófono. Puede que otra app lo esté usando.</string>
+    <string name="capture_silenced">Android silenció el micrófono (otra app está grabando o el micrófono está bloqueado).</string>
+    <string name="capture_rnnoise_on">supresión de ruido con IA</string>
+    <string name="capture_system_ns_on">supresión de ruido del sistema</string>
+    <string name="capture_vad_silero">detección de voz (Silero)</string>
+    <string name="capture_vad_energy">detección de voz (básica)</string>
+    <string name="capture_rnnoise_unavailable">La supresión de ruido con IA no está disponible con este micrófono.</string>
+    <string name="capture_preferred_missing">El micrófono elegido no está conectado; se usa el del teléfono.</string>
+
+    <!-- Notificación de la sesión -->
+    <string name="notification_channel_name">Sesión en vivo</string>
+    <string name="notification_channel_desc">Indica que Faith Bridge está escuchando y permite detenerlo.</string>
+    <string name="notification_title">Faith Bridge en vivo</string>
+    <string name="notification_listening">Escuchando · %1$s</string>
+    <string name="notification_stop">Detener</string>
+    <!-- Voz a texto -->
+    <string name="stt_test_title">Prueba de transcripción</string>
+    <string name="stt_test_start">Probar transcripción</string>
+    <string name="stt_test_stop">Detener</string>
+    <string name="stt_idle">Sin transcribir.</string>
+    <string name="stt_connecting">Conectando con %1$s…</string>
+    <string name="stt_live">En vivo · %1$s</string>
+    <string name="stt_reconnecting">Se perdió la conexión. Reconectando sin perder audio…</string>
+    <string name="stt_offline">Sin internet: transcribiendo en el dispositivo (menos precisión).</string>
+    <string name="stt_substituted">%1$s no admite este idioma o no está disponible; se usa otro servicio.</string>
+    <string name="stt_latency">Voz → texto: %1$d ms lo habitual, %2$d ms lo más lento</string>
+    <string name="stt_error_quota">Se alcanzó el límite de hoy para este dispositivo.</string>
+    <string name="stt_error_service">El servicio de Faith Bridge está en pausa o en su límite diario. Inténtalo más tarde.</string>
+    <string name="stt_error_language">Ningún servicio disponible reconoce este idioma.</string>
+    <string name="stt_error_auth">El servidor rechazó este dispositivo.</string>
+    <string name="stt_error_config">Revisa la dirección del servidor o la clave API en Ajustes.</string>
+    <string name="google_proxy_only">Google Speech-to-Text solo funciona a través del servidor de Faith Bridge.</string>
+
+    <!-- Modelos sin internet -->
+    <string name="offline_models_title">Modelos de voz sin internet</string>
+    <string name="offline_models_hint">Descarga el modelo del idioma que se habla para seguir transcribiendo si se cae internet.</string>
+    <string name="offline_model_ready">Descargado</string>
+    <string name="offline_model_size">Unos %1$d MB</string>
+    <string name="offline_model_downloading">Descargando… %1$d %%</string>
+    <string name="offline_model_failed">La descarga falló. Inténtalo de nuevo.</string>
+    <string name="offline_model_download">Descargar</string>
+    <string name="offline_model_delete">Borrar</string>
+    <string name="offline_models_no_creole">No hay modelo sin internet para el criollo haitiano: necesita internet para transcribir.</string>
+    <!-- Recursos de traducción -->
+    <string name="translation_latency">Voz → traducción: %1$d ms lo habitual, %2$d ms lo más lento</string>
+    <string name="glossary_enabled">Usar el glosario de términos bíblicos</string>
+    <string name="glossary_open">Editar glosario</string>
+    <string name="glossary_title">Glosario</string>
+    <string name="glossary_hint">Términos y nombres que siempre deben reconocerse y traducirse igual. Cada entrada necesita al menos dos idiomas.</string>
+    <string name="glossary_search">Buscar</string>
+    <string name="glossary_add">Añadir término</string>
+    <string name="glossary_edit">Editar término</string>
+    <string name="glossary_note">Nota (opcional)</string>
+    <string name="glossary_need_two">Escribe el término en al menos dos idiomas.</string>
+    <string name="glossary_restore">Restaurar términos iniciales</string>
+    <string name="glossary_restore_confirm">Se restaurarán los términos iniciales. Los que añadiste se conservan.</string>
+    <string name="save">Guardar</string>
+    <string name="delete">Borrar</string>
+    <string name="bible_title">Versículos bíblicos</string>
+    <string name="bible_hint">Cuando se cita un versículo, la traducción usa la redacción de la Biblia elegida aquí. Solo se pueden descargar versiones de dominio público; usa otras solo si tu iglesia tiene licencia.</string>
+    <string name="bible_version_for">Biblia para %1$s</string>
+    <string name="bible_none">Ninguna (traducir lo que se dice)</string>
+    <string name="bible_installed">%1$s · %2$s · %3$d versículos</string>
+    <string name="bible_import">Importar archivo de Biblia</string>
+    <string name="bible_import_hint">Archivo de texto con un versículo por línea: «JHN 3:16 texto» (VPL) o libro, capítulo, versículo y texto separados por tabuladores. También sirve un .zip que lo contenga.</string>
+    <string name="bible_language">Idioma</string>
+    <string name="bible_name">Nombre de la versión</string>
+    <string name="bible_abbreviation">Abreviatura</string>
+    <string name="bible_working">Instalando %1$s…</string>
+    <string name="bible_done">Instalada: %1$d versículos.</string>
+    <string name="bible_failed">No se pudo instalar: %1$s</string>
+    <string name="mlkit_title">Traducción sin internet (ML Kit)</string>
+    <string name="mlkit_hint">Descarga el idioma que se habla y el de traducción para seguir traduciendo sin internet. La calidad es menor y no se aplica el glosario.</string>
+    <string name="mlkit_size">Unos 30 MB</string>
+    <string name="mlkit_downloading">Descargando…</string>
+    <!-- Pantalla en vivo -->
+    <string name="start_session">Iniciar</string>
+    <string name="stop_session">Detener</string>
+    <string name="swap_languages">Intercambiar idiomas</string>
+    <string name="fullscreen">Pantalla completa para proyectar</string>
+    <string name="fullscreen_exit">Salir de pantalla completa</string>
+    <string name="font_smaller">Texto más pequeño</string>
+    <string name="font_larger">Texto más grande</string>
+    <string name="tts_on">Lectura en voz alta activada</string>
+    <string name="tts_off">Lectura en voz alta desactivada</string>
+    <string name="status_stopped">Detenido</string>
+    <string name="status_connecting">Conectando…</string>
+    <string name="status_live">En vivo · %1$s</string>
+    <string name="status_reconnecting">Reconectando…</string>
+    <string name="status_offline">Modo sin internet</string>
+    <string name="status_failed">Sin transcripción</string>
+    <string name="latency_chip">%1$d ms (habitual %2$d)</string>
+    <string name="panel_original_empty">Pulsa Iniciar y habla: aquí aparece la transcripción.</string>
+    <string name="panel_translation_empty">Aquí aparece la traducción mientras la persona habla.</string>
+    <string name="translation_failed_line">sin traducir</string>
+    <string name="problem_foreground">Android no dejó iniciar el micrófono. Abre la app y pulsa Iniciar otra vez.</string>
+    <string name="translation_error_quota">Se alcanzó el límite de traducción de hoy para este dispositivo.</string>
+    <string name="translation_error_service">El servicio de traducción está en pausa o en su límite diario.</string>
+    <string name="translation_error_config">Revisa el servicio de traducción o la dirección del servidor en Ajustes.</string>
+    <string name="translation_error_offline">Sin internet y sin modelos de traducción sin conexión para estos idiomas.</string>
+    <string name="translation_error_network">La traducción tiene problemas de conexión; se está reintentando.</string>
+    <!-- Historial -->
+    <string name="history_title">Historial</string>
+    <string name="history_empty">Todavía no hay sesiones guardadas.</string>
+    <string name="history_untitled">Sesión</string>
+    <string name="history_row">%1$s · %2$s → %3$s · %4$d frases</string>
+    <string name="history_delete_all">Borrar todas las sesiones</string>
+    <string name="history_delete_all_confirm">Se borrarán de este teléfono todas las sesiones guardadas.</string>
+    <string name="history_save">Guardar las sesiones en este teléfono</string>
+    <string name="history_save_desc">Solo el texto (original y traducción). El audio nunca se guarda.</string>
+    <string name="export_save_txt">Guardar TXT</string>
+    <string name="export_save_pdf">Guardar PDF</string>
+    <string name="export_share">Compartir</string>
+    <string name="export_share_txt">Compartir como TXT</string>
+    <string name="export_share_pdf">Compartir como PDF</string>
+    <string name="export_saved">Archivo guardado.</string>
+    <string name="export_failed">No se pudo crear el archivo.</string>
+    <string name="export_title">Faith Bridge — transcripción de la sesión</string>
+    <string name="export_date">Fecha</string>
+    <string name="export_languages">Idiomas</string>
+    <string name="export_original">Original</string>
+    <string name="export_translation">Traducción</string>
+</resources>

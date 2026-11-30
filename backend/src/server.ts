@@ -13,6 +13,9 @@ import { AnthropicTranslator } from "./providers/translation/anthropic.js";
 import { FakeTranslator } from "./providers/translation/fake.js";
 import { runPurge } from "./ops/purge.js";
 import { QuotaService } from "./quota/quota.js";
+import { DeviceService } from "./relay/devices.js";
+import { createGoogleStreamFactory } from "./relay/google.js";
+import { claudeStreamer, geminiStreamer, openAiStreamer, type Streamer, type TranslationProvider } from "./relay/translate/streamers.js";
 
 const cfg = loadConfig();
 const app = createFastify(cfg.LOG_LEVEL);
@@ -37,8 +40,22 @@ const revenuecat: RevenueCatClient = cfg.REVENUECAT_SECRET_API_KEY
       deleteSubscriber: async () => undefined,
     };
 
+// Relé v2 (Faith Bridge 2.0 nativa). Google solo si hay proyecto configurado.
+const relay = cfg.RELAY_ENABLED
+  ? {
+      devices: new DeviceService(db, cfg),
+      google: cfg.GOOGLE_CLOUD_PROJECT ? await createGoogleStreamFactory(cfg) : undefined,
+      streamers: {
+        ...(cfg.ANTHROPIC_API_KEY ? { claude: claudeStreamer(cfg) } : {}),
+        ...(cfg.GEMINI_API_KEY ? { gemini: geminiStreamer(cfg) } : {}),
+        ...(cfg.OPENAI_API_KEY ? { openai: openAiStreamer(cfg) } : {}),
+      } as Partial<Record<TranslationProvider, Streamer>>,
+    }
+  : undefined;
+
 const ctx: AppContext = {
   cfg,
+  relay,
   db,
   log: app.log,
   verifyToken: createTokenVerifier(cfg),
