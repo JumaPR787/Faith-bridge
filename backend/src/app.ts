@@ -11,6 +11,7 @@ import { registerGlossaryRoutes } from "./routes/glossary.js";
 import { registerMeRoutes } from "./routes/me.js";
 import { registerTranscriptRoutes } from "./routes/transcripts.js";
 import { registerTranslateRoutes } from "./routes/translate.js";
+import { registerRelayRoutes } from "./relay/routes.js";
 
 export async function buildApp(ctx: AppContext, app: FastifyInstance): Promise<FastifyInstance> {
   await app.register(websocket, { options: { maxPayload: 128 * 1024 } });
@@ -30,6 +31,7 @@ export async function buildApp(ctx: AppContext, app: FastifyInstance): Promise<F
   registerGlossaryRoutes(app, ctx);
   registerAccountRoutes(app, ctx);
   registerChurchRoutes(app, ctx);
+  registerRelayRoutes(app, ctx);
 
   app.post("/webhooks/revenuecat", async (req, reply) => {
     const out = await handleRevenueCatWebhook(ctx.db, ctx.revenuecat, ctx.cfg, req.log, req.headers.authorization, req.body as RcWebhookBody);

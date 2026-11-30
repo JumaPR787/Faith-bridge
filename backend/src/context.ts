@@ -9,6 +9,15 @@ import type { OpsGuard } from "./ops/guard.js";
 import type { SttProvider } from "./providers/stt/types.js";
 import type { Translator } from "./providers/translation/types.js";
 import type { QuotaService } from "./quota/quota.js";
+import type { DeviceService } from "./relay/devices.js";
+import type { GoogleStreamFactory } from "./relay/google.js";
+
+/** Relé v2 de la app nativa (presente solo con RELAY_ENABLED). */
+export interface RelayContext {
+  devices: DeviceService;
+  google?: GoogleStreamFactory;
+  meterFlushMs?: number;
+}
 
 /** Dependencias compartidas (inyectables en pruebas). */
 export interface AppContext {
@@ -25,6 +34,7 @@ export interface AppContext {
   church: ChurchRegistry;
   /** Eliminación de la cuenta en el proveedor de autenticación. */
   deleteAuthUser: (userId: string) => Promise<void>;
+  relay?: RelayContext;
   liveFlushIntervalMs?: number;
   sttRetryDelaysMs?: number[];
 }

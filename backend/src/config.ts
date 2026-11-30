@@ -71,6 +71,27 @@ const EnvSchema = z.object({
   JOIN_ATTEMPTS_PER_MINUTE: z.coerce.number().int().min(1).default(10),
   // Purga de retención programada dentro del servidor (0 = desactivada).
   PURGE_INTERVAL_HOURS: z.coerce.number().min(0).default(6),
+
+  // ── Relé v2 para la app nativa Faith Bridge 2.0 (sin cuenta, clave por dispositivo) ──
+  // La app abre el WebSocket del proveedor a través del servidor; las claves no salen de aquí.
+  RELAY_ENABLED: boolFromString.default(false),
+  DEVICE_TOKEN_SECRET: z.string().min(32).optional(),
+  DEVICE_TOKEN_DAYS: z.coerce.number().int().min(1).max(3650).default(180),
+  DEVICE_DAILY_STT_SECONDS: z.coerce.number().int().min(0).default(4 * 3600),
+  DEVICE_DAILY_TRANSLATION_CHARS: z.coerce.number().int().min(0).default(400_000),
+  DEVICE_REGISTRATIONS_PER_HOUR: z.coerce.number().int().min(1).default(5),
+  RELAY_MAX_CONNECTIONS_PER_DEVICE: z.coerce.number().int().min(1).default(3),
+  DEEPGRAM_WS_URL: z.string().url().default("wss://api.deepgram.com/v1/listen"),
+  OPENAI_API_KEY: z.string().optional(),
+  OPENAI_REALTIME_URL: z.string().url().default("wss://api.openai.com/v1/realtime"),
+  OPENAI_TRANSCRIBE_MODELS: z.string().default("gpt-4o-transcribe,gpt-4o-mini-transcribe,whisper-1"),
+  GOOGLE_CLOUD_PROJECT: z.string().optional(),
+  GOOGLE_CLOUD_LOCATION: z.string().default("global"),
+  GOOGLE_STT_MODEL: z.string().default("long"),
+  // JSON completo de la cuenta de servicio (secreto). Sin él se usan las credenciales por defecto de Google.
+  GOOGLE_CREDENTIALS_JSON: z.string().optional(),
+  COST_OPENAI_STT_USD_PER_MIN: z.coerce.number().default(0.006),
+  COST_GOOGLE_STT_USD_PER_MIN: z.coerce.number().default(0.016),
 });
 
 export type Config = z.infer<typeof EnvSchema>;
@@ -88,6 +109,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
 }
 
 function assertProductionSafety(cfg: Config): void {
+  if (cfg.RELAY_ENABLED && !cfg.DEVICE_TOKEN_SECRET) {
+    throw new Error("Unsafe configuration: RELAY_ENABLED requires DEVICE_TOKEN_SECRET (>=32 chars)");
+  }
   const strict = cfg.APP_ENV === "production" || cfg.APP_ENV === "staging";
   if (!strict) return;
   const missing: string[] = [];
