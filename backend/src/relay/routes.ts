@@ -7,6 +7,8 @@ import { relayGoogle } from "./google.js";
 import { UsageMeter } from "./meter.js";
 import { deepgramSpec, openAiSpec } from "./providers.js";
 import { relay, type RelaySpec } from "./relay.js";
+import { handleTranslateSocket } from "./translate/socket.js";
+import type { Streamer, TranslationProvider } from "./translate/streamers.js";
 
 const RegisterBody = z.object({
   platform: z.string().max(20).optional(),
@@ -28,6 +30,7 @@ declare module "fastify" {
  *   WS   /v2/stt/deepgram       relé transparente a Deepgram (misma API)
  *   WS   /v2/stt/openai         relé transparente a OpenAI Realtime (transcripción)
  *   WS   /v2/stt/google         Google STT v2 con protocolo simple (ver google.ts)
+ *   WS   /v2/translate          traducción por streaming (Claude, Gemini, GPT-4o mini)
  * Todas las conexiones WebSocket llevan «Authorization: Bearer <token del dispositivo>».
  */
 export function registerRelayRoutes(app: FastifyInstance, ctx: AppContext): void {
@@ -54,7 +57,7 @@ export function registerRelayRoutes(app: FastifyInstance, ctx: AppContext): void
   app.get("/v2/devices/me", async (req, reply) => {
     try {
       const id = await devices.verify(req.headers.authorization);
-      return reply.send({ deviceId: id, usage: await devices.usage(id), providers: availableProviders(ctx) });
+      return reply.send({ deviceId: id, usage: await devices.usage(id), providers: availableProviders(ctx), translators: availableTranslators(ctx) });
     } catch (err) {
       if (err instanceof DeviceAuthError) return reply.code(401).send({ error: "unauthorized" });
       throw err;
@@ -102,6 +105,26 @@ export function registerRelayRoutes(app: FastifyInstance, ctx: AppContext): void
     }
   };
 
+  const translateGate = async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      req.relayDeviceId = await devices.verify(req.headers.authorization);
+    } catch (err) {
+      if (err instanceof DeviceAuthError) return reply.code(401).send({ error: "unauthorized" });
+      throw err;
+    }
+    if (availableTranslators(ctx).length === 0) return reply.code(503).send({ error: "provider_unavailable" });
+    if (!(await getConfigValue(ctx.db, "text_translation_enabled", true))) return reply.code(503).send({ error: "service_paused" });
+  };
+  app.get("/v2/translate", { websocket: true, preValidation: translateGate }, (socket, req) => {
+    handleTranslateSocket(socket, req.relayDeviceId!, {
+      cfg: ctx.cfg,
+      devices,
+      guard: ctx.guard,
+      log: ctx.log,
+      streamers: relayCtx.streamers ?? {},
+    });
+  });
+
   for (const provider of ["deepgram", "openai", "google"] as const) {
     app.get(`/v2/stt/${provider}`, { websocket: true, preValidation: gate(provider) }, (socket, req) => {
       void start(provider, socket, req).catch((err) => {
@@ -110,6 +133,10 @@ export function registerRelayRoutes(app: FastifyInstance, ctx: AppContext): void
       });
     });
   }
+}
+
+export function availableTranslators(ctx: AppContext): TranslationProvider[] {
+  return Object.keys(ctx.relay?.streamers ?? {}) as TranslationProvider[];
 }
 
 export function availableProviders(ctx: AppContext): Provider[] {

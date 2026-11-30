@@ -10,7 +10,7 @@ Convive con la app Flutter (`../app`) y usa el backend existente (`../backend`) 
 | 1 | Configuración del proyecto, manifiesto, Hilt, tema, textos es/en, ajustes (DataStore) | ✅ |
 | 2 | Audio: captura, Modo Distancia, VAD, RNNoise, micrófonos externos, servicio en primer plano | ✅ |
 | 3 | Voz a texto: `SpeechEngine`, Deepgram/OpenAI/Google, Vosk sin conexión, reconexión | ✅ |
-| 4 | Traducción: `Translator`, LLM por streaming, estabilizador, glosario, versículos, ML Kit | pendiente |
+| 4 | Traducción: `Translator`, LLM por streaming, estabilizador, glosario, versículos, ML Kit | ✅ |
 | 5 | Interfaz: pantalla principal, pantalla completa, TTS, latencia y conexión | pendiente |
 | 6 | Historial: Room, exportación TXT y PDF | pendiente |
 | 7 | Guía de compilación, claves API y lista de pruebas | pendiente |
@@ -57,3 +57,18 @@ Vosk y vuelve a la nube cuando regresa la conexión.
 
 Modo servidor sin cuenta: el backend necesita `RELAY_ENABLED=true` y `DEVICE_TOKEN_SECRET`
 (ver `backend/.env.example`). La app pide un token por dispositivo en `POST /v2/devices`.
+
+## Traducción (módulo 4)
+
+- **Proveedores:** Claude Haiku 5.5 (`claude-haiku-5-5`, predeterminado), Gemini 2.5 Flash, GPT-4o mini
+  y ML Kit sin internet. En modo servidor todo pasa por un solo WebSocket (`/v2/translate`).
+- **Incremental:** cada parcial con al menos 2 palabras nuevas se traduce tras 120 ms; la parcial
+  anterior se cancela. La frase final se traduce con las 3–5 frases anteriores como contexto.
+- **Sin parpadeo:** `TranslationStabilizer` mantiene el texto anterior mientras la nueva revisión lo
+  alcanza y marca como estable lo que coincide entre revisiones.
+- **Glosario:** 32 conceptos y nombres en los 7 idiomas (editable). También alimenta los keyterms del
+  reconocimiento de voz.
+- **Versículos:** se detectan citas como «Juan 3:16», «primera de Corintios 13:4 al 7», «요한복음 3장
+  16절» o «约翰福音3章16节»; si hay una Biblia instalada para el idioma de destino, el modelo usa su
+  redacción. Biblias: importación de archivo VPL/TSV (o .zip) y catálogo de dominio público de
+  ebible.org (KJV, RV1909, LSG; direcciones sin verificar).

@@ -4,10 +4,12 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.faithbridge.v2.ui.glossary.GlossaryScreen
 import com.faithbridge.v2.ui.settings.SettingsScreen
 
 object Routes {
     const val SETTINGS = "settings"
+    const val GLOSSARY = "glossary"
 }
 
 /**
@@ -25,7 +27,11 @@ fun FaithBridgeNavHost() {
                 } else {
                     null
                 },
+                onOpenGlossary = { navController.navigate(Routes.GLOSSARY) },
             )
+        }
+        composable(Routes.GLOSSARY) {
+            GlossaryScreen(onBack = { navController.popBackStack() })
         }
     }
 }

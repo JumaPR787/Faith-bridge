@@ -10,6 +10,8 @@ import com.faithbridge.v2.metrics.LatencyTracker
 import com.faithbridge.v2.stt.SpeechRecognitionController
 import com.faithbridge.v2.stt.SttStatus
 import com.faithbridge.v2.stt.TranscriptState
+import com.faithbridge.v2.translate.TranslationController
+import com.faithbridge.v2.translate.TranslationState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,8 +29,11 @@ class TranscriptionTestViewModel @Inject constructor(
     private val engine: AudioCaptureEngine,
     private val speech: SpeechRecognitionController,
     private val settingsRepository: SettingsRepository,
+    private val translation: TranslationController,
+    private val glossary: com.faithbridge.v2.glossary.GlossaryRepository,
     latency: LatencyTracker,
 ) : ViewModel() {
+    val translations: StateFlow<TranslationState> = translation.state
     val transcript: StateFlow<TranscriptState> = speech.transcript
     val status: StateFlow<SttStatus> = speech.status
     val latency: StateFlow<LatencySnapshot> = latency.snapshot
@@ -42,7 +47,8 @@ class TranscriptionTestViewModel @Inject constructor(
         viewModelScope.launch {
             val settings = settingsRepository.settings.first()
             if (!engine.start(CaptureOwner.MIC_TEST, settings.audio)) return@launch
-            speech.start(settings)
+            speech.start(settings, glossary.keyterms(settings.languages.source))
+            translation.start(settings)
             _running.value = true
         }
     }
@@ -50,6 +56,7 @@ class TranscriptionTestViewModel @Inject constructor(
     fun stop() {
         if (!_running.value) return
         _running.value = false
+        translation.stop()
         speech.stop()
         engine.stop(CaptureOwner.MIC_TEST)
     }

@@ -4,6 +4,8 @@ import com.faithbridge.v2.audio.AudioCaptureEngine
 import com.faithbridge.v2.audio.AudioEventSource
 import com.faithbridge.v2.net.ConnectivityMonitor
 import com.faithbridge.v2.net.NetworkState
+import com.faithbridge.v2.stt.SpeechRecognitionController
+import com.faithbridge.v2.translate.UtteranceSource
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -21,6 +23,10 @@ object NetworkModule {
      * - pingInterval: detecta en ~10 s una conexión muerta (Wi-Fi que cambia, túnel caído).
      * - readTimeout 0: los WebSocket de voz pasan minutos sin que el servidor escriba.
      */
+    /** La traducción escucha las frases que produce el reconocimiento de voz. */
+    @Provides
+    fun provideUtteranceSource(speech: SpeechRecognitionController): UtteranceSource = UtteranceSource { speech.updates }
+
     @Provides
     @Singleton
     fun provideOkHttpClient(): OkHttpClient = OkHttpClient.Builder()

@@ -104,6 +104,11 @@ android {
     }
 }
 
+// Esquemas de Room versionados para escribir migraciones (módulo 6).
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -132,6 +137,14 @@ dependencies {
     // Vosk trae JNA como AAR (bibliotecas nativas incluidas).
     implementation(libs.vosk.android)
 
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+
+    implementation(libs.mlkit.translate)
+    implementation(libs.kotlinx.coroutines.play.services)
+
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.okhttp.mockwebserver)
 }

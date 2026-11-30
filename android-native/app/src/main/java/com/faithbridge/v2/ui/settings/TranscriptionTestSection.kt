@@ -34,6 +34,7 @@ fun TranscriptionTestSection(viewModel: TranscriptionTestViewModel = hiltViewMod
     val status by viewModel.status.collectAsStateWithLifecycle()
     val transcript by viewModel.transcript.collectAsStateWithLifecycle()
     val latency by viewModel.latency.collectAsStateWithLifecycle()
+    val translations by viewModel.translations.collectAsStateWithLifecycle()
 
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.stop() }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -71,11 +72,32 @@ fun TranscriptionTestSection(viewModel: TranscriptionTestViewModel = hiltViewMod
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            latency[LatencyStage.TRANSLATION]?.let {
+                Text(
+                    text = stringResource(R.string.translation_latency, it.p50Ms, it.p95Ms),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             transcript.finals.takeLast(3).forEach {
                 Text(it.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 4.dp))
             }
             transcript.partial?.let {
                 Text(it.text, style = MaterialTheme.typography.bodyLarge, color = LocalLiveColors.current.interimText)
+            }
+            translations.items.takeLast(3).forEach { t ->
+                Text(
+                    text = androidx.compose.ui.text.buildAnnotatedString {
+                        append(t.stable)
+                        pushStyle(androidx.compose.ui.text.SpanStyle(color = LocalLiveColors.current.interimText))
+                        append(t.tentative)
+                        pop()
+                        if (t.failed) append(" ⚠")
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
             }
         }
     }

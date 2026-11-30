@@ -90,6 +90,19 @@ const EnvSchema = z.object({
   GOOGLE_STT_MODEL: z.string().default("long"),
   // JSON completo de la cuenta de servicio (secreto). Sin él se usan las credenciales por defecto de Google.
   GOOGLE_CREDENTIALS_JSON: z.string().optional(),
+  // Traducción por streaming del relé v2 (Claude usa ANTHROPIC_API_KEY y TRANSLATION_MODEL).
+  GEMINI_API_KEY: z.string().optional(),
+  GEMINI_MODEL: z.string().default("gemini-2.5-flash"),
+  GEMINI_BASE_URL: z.string().url().default("https://generativelanguage.googleapis.com"),
+  OPENAI_TRANSLATION_MODEL: z.string().default("gpt-4o-mini"),
+  OPENAI_BASE_URL: z.string().url().default("https://api.openai.com"),
+  ANTHROPIC_BASE_URL: z.string().url().optional(),
+  RELAY_TRANSLATION_MAX_INFLIGHT: z.coerce.number().int().min(1).max(16).default(4),
+  // Tarifas estimadas (USD por millón de tokens) para el límite de gasto.
+  COST_GEMINI_INPUT_USD_PER_MTOK: z.coerce.number().default(0.3),
+  COST_GEMINI_OUTPUT_USD_PER_MTOK: z.coerce.number().default(2.5),
+  COST_OPENAI_INPUT_USD_PER_MTOK: z.coerce.number().default(0.15),
+  COST_OPENAI_OUTPUT_USD_PER_MTOK: z.coerce.number().default(0.6),
   COST_OPENAI_STT_USD_PER_MIN: z.coerce.number().default(0.006),
   COST_GOOGLE_STT_USD_PER_MIN: z.coerce.number().default(0.016),
 });

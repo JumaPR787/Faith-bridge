@@ -147,4 +147,36 @@
     <string name="offline_model_download">Descargar</string>
     <string name="offline_model_delete">Borrar</string>
     <string name="offline_models_no_creole">No hay modelo sin internet para el criollo haitiano: necesita internet para transcribir.</string>
+    <!-- Recursos de traducción -->
+    <string name="translation_latency">Voz → traducción: %1$d ms lo habitual, %2$d ms lo más lento</string>
+    <string name="glossary_enabled">Usar el glosario de términos bíblicos</string>
+    <string name="glossary_open">Editar glosario</string>
+    <string name="glossary_title">Glosario</string>
+    <string name="glossary_hint">Términos y nombres que siempre deben reconocerse y traducirse igual. Cada entrada necesita al menos dos idiomas.</string>
+    <string name="glossary_search">Buscar</string>
+    <string name="glossary_add">Añadir término</string>
+    <string name="glossary_edit">Editar término</string>
+    <string name="glossary_note">Nota (opcional)</string>
+    <string name="glossary_need_two">Escribe el término en al menos dos idiomas.</string>
+    <string name="glossary_restore">Restaurar términos iniciales</string>
+    <string name="glossary_restore_confirm">Se restaurarán los términos iniciales. Los que añadiste se conservan.</string>
+    <string name="save">Guardar</string>
+    <string name="delete">Borrar</string>
+    <string name="bible_title">Versículos bíblicos</string>
+    <string name="bible_hint">Cuando se cita un versículo, la traducción usa la redacción de la Biblia elegida aquí. Solo se pueden descargar versiones de dominio público; usa otras solo si tu iglesia tiene licencia.</string>
+    <string name="bible_version_for">Biblia para %1$s</string>
+    <string name="bible_none">Ninguna (traducir lo que se dice)</string>
+    <string name="bible_installed">%1$s · %2$s · %3$d versículos</string>
+    <string name="bible_import">Importar archivo de Biblia</string>
+    <string name="bible_import_hint">Archivo de texto con un versículo por línea: «JHN 3:16 texto» (VPL) o libro, capítulo, versículo y texto separados por tabuladores. También sirve un .zip que lo contenga.</string>
+    <string name="bible_language">Idioma</string>
+    <string name="bible_name">Nombre de la versión</string>
+    <string name="bible_abbreviation">Abreviatura</string>
+    <string name="bible_working">Instalando %1$s…</string>
+    <string name="bible_done">Instalada: %1$d versículos.</string>
+    <string name="bible_failed">No se pudo instalar: %1$s</string>
+    <string name="mlkit_title">Traducción sin internet (ML Kit)</string>
+    <string name="mlkit_hint">Descarga el idioma que se habla y el de traducción para seguir traduciendo sin internet. La calidad es menor y no se aplica el glosario.</string>
+    <string name="mlkit_size">Unos 30 MB</string>
+    <string name="mlkit_downloading">Descargando…</string>
 </resources>

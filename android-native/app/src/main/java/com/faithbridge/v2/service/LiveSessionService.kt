@@ -13,7 +13,9 @@ import com.faithbridge.v2.audio.CaptureOwner
 import com.faithbridge.v2.audio.CaptureState
 import com.faithbridge.v2.core.permissions.SessionPermissions
 import com.faithbridge.v2.data.settings.SettingsRepository
+import com.faithbridge.v2.glossary.GlossaryRepository
 import com.faithbridge.v2.stt.SpeechRecognitionController
+import com.faithbridge.v2.translate.TranslationController
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -36,6 +38,8 @@ class LiveSessionService : LifecycleService() {
     @Inject lateinit var status: LiveSessionStatus
     @Inject lateinit var notifications: LiveSessionNotifications
     @Inject lateinit var speech: SpeechRecognitionController
+    @Inject lateinit var translation: TranslationController
+    @Inject lateinit var glossary: GlossaryRepository
 
     private var sessionJob: Job? = null
     private var wakeLock: PowerManager.WakeLock? = null
@@ -88,7 +92,9 @@ class LiveSessionService : LifecycleService() {
                 return@launch
             }
             status.running()
-            speech.start(initial)
+            // Los términos del glosario ayudan al motor de voz a reconocer nombres y términos bíblicos.
+            speech.start(initial, glossary.keyterms(initial.languages.source))
+            translation.start(initial)
             launch {
                 settingsRepository.settings
                     .map { it.audio }
@@ -101,7 +107,18 @@ class LiveSessionService : LifecycleService() {
                     .map { SpeechKey(it.languages.source, it.engines.sttProvider.name, it.engines.connectionMode.name, it.engines.backendUrl, it.engines.offlineFallback) }
                     .distinctUntilChanged()
                     .drop(1)
-                    .collect { speech.reconfigure(settingsRepository.settings.first()) }
+                    .collect {
+                        val now = settingsRepository.settings.first()
+                        speech.reconfigure(now, glossary.keyterms(now.languages.source))
+                    }
+            }
+            // Idioma de destino, proveedor o ajustes de traducción: se aplican sin cortar la sesión.
+            launch {
+                settingsRepository.settings
+                    .map { Triple(it.languages, it.engines, it.translation) }
+                    .distinctUntilChanged()
+                    .drop(1)
+                    .collect { translation.reconfigure(settingsRepository.settings.first()) }
             }
             launch { engine.state.collect { notifications.update(it) } }
             // Si el hilo de captura termina por su cuenta (micrófono imposible de abrir o error),
@@ -117,6 +134,7 @@ class LiveSessionService : LifecycleService() {
     private fun stopSession() {
         sessionJob?.cancel()
         sessionJob = null
+        translation.stop()
         speech.stop()
         engine.stop(CaptureOwner.SESSION)
         releaseWakeLock()
@@ -144,6 +162,7 @@ class LiveSessionService : LifecycleService() {
         if (sessionJob != null) {
             sessionJob?.cancel()
             sessionJob = null
+            translation.stop()
             speech.stop()
             engine.stop(CaptureOwner.SESSION)
             if (status.state.value != SessionRunState.FAILED) status.idle()

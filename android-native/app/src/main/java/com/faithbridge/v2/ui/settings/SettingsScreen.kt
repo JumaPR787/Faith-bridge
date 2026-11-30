@@ -65,6 +65,7 @@ import kotlin.math.roundToInt
 @Composable
 fun SettingsScreen(
     onBack: (() -> Unit)?,
+    onOpenGlossary: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -100,6 +101,7 @@ fun SettingsScreen(
                 uiLanguage = uiLanguage,
                 viewModel = viewModel,
                 contentPadding = padding,
+                onOpenGlossary = onOpenGlossary,
             )
         }
     }
@@ -111,6 +113,7 @@ private fun SettingsContent(
     uiLanguage: UiLanguage,
     viewModel: SettingsViewModel,
     contentPadding: PaddingValues,
+    onOpenGlossary: () -> Unit,
 ) {
     val s = state.settings
     val available = s.languages.available
@@ -270,6 +273,22 @@ private fun SettingsContent(
                 value = s.translation.contextSentences,
                 range = SettingsLimits.CONTEXT_SENTENCES,
                 onCommit = { v -> viewModel.update { it.copy(translation = it.translation.copy(contextSentences = v)) } },
+            )
+        }
+
+        item {
+            SwitchRow(
+                title = stringResource(R.string.glossary_enabled),
+                checked = s.translation.glossaryEnabled,
+                onCheckedChange = { v -> viewModel.update { it.copy(translation = it.translation.copy(glossaryEnabled = v)) } },
+            )
+        }
+        item {
+            TranslationResourcesSection(
+                target = s.languages.target,
+                available = available,
+                bibleVersions = s.translation.bibleVersions,
+                onOpenGlossary = onOpenGlossary,
             )
         }
 

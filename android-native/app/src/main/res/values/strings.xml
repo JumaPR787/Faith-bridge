@@ -159,4 +159,36 @@
     <string name="offline_model_download">Download</string>
     <string name="offline_model_delete">Delete</string>
     <string name="offline_models_no_creole">There is no offline model for Haitian Creole: it needs internet to transcribe.</string>
+    <!-- Translation resources -->
+    <string name="translation_latency">Voice → translation: %1$d ms typical, %2$d ms slowest</string>
+    <string name="glossary_enabled">Use the glossary of biblical terms</string>
+    <string name="glossary_open">Edit glossary</string>
+    <string name="glossary_title">Glossary</string>
+    <string name="glossary_hint">Terms and names that must always be recognized and translated the same way. Each entry needs at least two languages.</string>
+    <string name="glossary_search">Search</string>
+    <string name="glossary_add">Add term</string>
+    <string name="glossary_edit">Edit term</string>
+    <string name="glossary_note">Note (optional)</string>
+    <string name="glossary_need_two">Write the term in at least two languages.</string>
+    <string name="glossary_restore">Restore default terms</string>
+    <string name="glossary_restore_confirm">The default terms will be restored. Terms you added are kept.</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="bible_title">Bible verses</string>
+    <string name="bible_hint">When the speaker quotes a verse, the translation uses the wording of the Bible chosen here. Only public-domain versions can be downloaded; use other versions only if your church holds a license.</string>
+    <string name="bible_version_for">Bible for %1$s</string>
+    <string name="bible_none">None (translate what is said)</string>
+    <string name="bible_installed">%1$s · %2$s · %3$d verses</string>
+    <string name="bible_import">Import Bible file</string>
+    <string name="bible_import_hint">Text file with one verse per line: «JHN 3:16 text» (VPL) or book, chapter, verse and text separated by tabs. A .zip containing it also works.</string>
+    <string name="bible_language">Language</string>
+    <string name="bible_name">Name of the version</string>
+    <string name="bible_abbreviation">Abbreviation</string>
+    <string name="bible_working">Installing %1$s…</string>
+    <string name="bible_done">Installed: %1$d verses.</string>
+    <string name="bible_failed">Could not install it: %1$s</string>
+    <string name="mlkit_title">Offline translation (ML Kit)</string>
+    <string name="mlkit_hint">Download the spoken language and the translation language to keep translating without internet. Quality is lower and the glossary is not applied.</string>
+    <string name="mlkit_size">About 30 MB</string>
+    <string name="mlkit_downloading">Downloading…</string>
 </resources>
