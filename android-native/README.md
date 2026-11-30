@@ -13,9 +13,9 @@ Convive con la app Flutter (`../app`) y usa el backend existente (`../backend`) 
 | 4 | Traducción: `Translator`, LLM por streaming, estabilizador, glosario, versículos, ML Kit | ✅ |
 | 5 | Interfaz: pantalla principal, pantalla completa, TTS, latencia y conexión | ✅ |
 | 6 | Historial: Room, exportación TXT y PDF | ✅ |
-| 7 | Guía de compilación, claves API y lista de pruebas | pendiente |
+| 7 | Guía de compilación, claves API y lista de pruebas | ✅ |
 
-## Compilar (resumen; la guía completa llega en el módulo 7)
+## Compilar (resumen; guía completa en [docs/compilar-y-claves.md](docs/compilar-y-claves.md))
 
 1. Android Studio Ladybug (2024.2) o posterior, con JDK 17+, Android SDK 35, NDK 27.0.12077973 y CMake 3.22.1
    (SDK Manager → SDK Tools → «NDK (Side by side)» y «CMake»).
@@ -92,3 +92,9 @@ Cada sesión se guarda mientras avanza (Room, base de datos versión 2 con migra
 no se pierde el glosario ni las Biblias). Solo texto: original y traducción, nunca audio. Se
 puede buscar, borrar, guardar como TXT o PDF (selector del sistema) o compartir (FileProvider).
 Se desactiva en Ajustes → Historial.
+
+## Documentación
+
+- [docs/compilar-y-claves.md](docs/compilar-y-claves.md): Android Studio, claves API, servidor y primer uso.
+- [docs/pruebas.md](docs/pruebas.md): lista de pruebas de latencia, red, micrófono a distancia, entradas
+  externas, traducción, versículos e interfaz.
