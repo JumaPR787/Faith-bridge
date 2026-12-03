@@ -7,3 +7,6 @@
 # Variables de producción locales (nunca versionar)
 backend/.env.production
 *.crt
+
+# ECC install record (machine-specific absolute paths)
+.claude/ecc/
